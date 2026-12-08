@@ -31,7 +31,7 @@ def img(p):
 D = {
  'hook_1':   dict(cam=('med', 'junie'), pose={'junie': 'hold'}, prop={'junie': 'phone'}, face={'junie': ('wide', 'grin')}, walk=True),
  'hook_2':   dict(cam=('close', 'rex'), face={'rex': ('wide', 'O')}),
- 'setup':    dict(cam=('med', 'junie'), pose={'junie': 'handup'}, prop={'junie': 'bag'}, face={'junie': ('sad', 'frown')}),
+ 'setup':    dict(cam=('med', 'junie'), pose={'junie': 'hold'}, prop={'junie': 'bag'}, face={'junie': ('sad', 'frown')}),
  'theo_1':   dict(cam=('med', 'theo'), face={'theo': ('dead', 'flat')}),
  'junie_t':  dict(cam=('two', 209), pose={'junie': 'handup'}, face={'junie': ('n', 'grin'), 'theo': ('dead', 'flat')}, stamp=('T', 'theo')),
  'mara_1':   dict(cam=('close', 'mara'), face={'mara': ('sad', 'flat')}, face2={'mara': ('think', 'flat')}),

@@ -14,8 +14,8 @@ def talkkw(i):
     return dict(arm=(2, -12 * k), fore=(0, -28 * k + 8 * w))
 POSES = {'rest': [dict()], 'talk': [talkkw(i) for i in range(8)]}
 if not CL:
-    POSES['react'] = [dict(arm=(14, -14), fore=(-12, 12), leg=(-3, 3))]
-    POSES['handup'] = [dict(arm=(2, -28), fore=(0, -75))] if N == 'Junie' else [dict(arm=(2, -30), fore=(0, -80))]
+    POSES['react'] = [dict(arm=(8, -8), fore=(-70, 70), leg=(-3, 3))] if N == 'Junie' else [dict(arm=(14, -14), fore=(-12, 12), leg=(-3, 3))]
+    POSES['handup'] = [dict(arm=(2, -18), fore=(0, -60))] if N == 'Junie' else [dict(arm=(2, -30), fore=(0, -80))]
     POSES['hold'] = [dict(arm=(2, -12), fore=(0, 140))]
     POSES['reach'] = [dict(arm=(2, -40), fore=(0, 20))]
 if N == 'Junie':

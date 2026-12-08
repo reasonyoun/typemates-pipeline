@@ -53,7 +53,10 @@ def stage_audio(ep: Path, tts_override):
             tcfg = {**tcfg, "kokoro": {**tcfg["kokoro"], "voice": cv}}
         wav = audio / f"{b['id']}.wav"
         tts.synth(b["say"].strip(), wav, tcfg, tts_override)
-        pad = float(b.get("pad", 0.25))
+        pc = CFG.get("pacing", {})
+        pad = max(float(b.get("pad", 0.25)), float(pc.get("min_pad", 0.0)))
+        if b["say"].strip().endswith(("?", "!")):
+            pad += float(pc.get("question_extra", 0.0))
         if pad:
             p = audio / f"{b['id']}.pad.wav"
             run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af", f"apad=pad_dur={pad}", p])

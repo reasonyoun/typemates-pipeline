@@ -8,7 +8,7 @@ tts:
   provider: kokoro           # kokoro (free, start here) | piper (free) | espeak (test only)
   kokoro:
     voice: am_michael
-    speed: 1.1
+    speed: 1.0   # 12-08 user: lines ran together and were hard to follow -> natural speed + longer gaps
     # One distinct voice per cast member (beat field `voice: junie|theo|mara|kai|noor|rex`). Placeholders, swap after listening.
     cast_voices:
       junie: af_nova      # ENFP, bright, fast
@@ -29,6 +29,11 @@ formats:
 blender:
   # Cast is rendered on the PC (Blender 5.x, typemates_cast_v1.blend), not in Actions.
   render_scale: 1.0
+
+pacing:
+  min_pad: 0.55        # seconds of silence after every line (user 2026-12-08: breathing room between lines)
+  question_extra: 0.15 # extra after ? and !
+  last_pad: 0.5
 
 captions:
   whisper_model: large-v3   # user 2026-12-08: HyperFrames + Whisper large-v3 (faster-whisper); WhisperX alignment not wired yet

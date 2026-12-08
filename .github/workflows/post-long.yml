@@ -1,0 +1,91 @@
+name: post-long
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode folder"
+        required: false
+        default: "episodes/l001-phantom-traffic"
+      render_run: {description: "finished render-long run id", required: true}
+      narration_run: {description: "narrate-long run of the long-form", required: true}
+      shorts_narration_run: {description: "narrate-long run of the shorts episode (blank = skip shorts)", required: false, default: ""}
+      shorts_script: {description: "shorts builder", required: false, default: "episodes/l001-shorts/shorts.py"}
+      redo_long: {description: "re-assemble the long video (e.g. caption timing fix)", required: false, default: "yes"}
+env:
+  EP: ${{ github.event.inputs.episode || 'episodes/l001-phantom-traffic' }}
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter
+          pip install pyyaml numpy soundfile requests faster-whisper
+          pip install -U av
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: prep, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - name: Long-form re-assemble (captions timing)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: |
+          mkdir -p clips ovl
+        # clips/overlays come from the same run
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        with: {pattern: "clip-*", merge-multiple: true, path: clips, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        with: {pattern: "ovl-*", path: ovl, run-id: "${{ github.event.inputs.render_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Long stage 1 (stitch picture, Whisper word timing)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: python3 $EP/assemble.py prep clips ovl out lines
+      - name: HyperFrames animated captions (transparent)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: |
+          mkdir -p hfcap && npm i --silent gsap@3.12.5 && cp node_modules/gsap/dist/gsap.min.js hfcap/
+          python3 hf/gen_captions.py out/lines.json hfcap 1920 1080
+          cd hfcap && npx -y hyperframes@0.10.21 render --format webm --output ../out/captions_hf.webm 2>&1 | tail -6
+      - name: Long stage 2 (overlays, captions, original BGM, mix)
+        if: ${{ github.event.inputs.redo_long == 'yes' }}
+        run: python3 $EP/assemble.py prep clips ovl out mix
+      - name: Shorts narration
+        if: ${{ github.event.inputs.shorts_narration_run != '' }}
+        uses: actions/download-artifact@v4
+        with: {pattern: "narration-*", merge-multiple: true, path: snarr, run-id: "${{ github.event.inputs.shorts_narration_run }}", github-token: "${{ github.token }}"}
+      - name: Shorts
+        if: ${{ github.event.inputs.shorts_narration_run != '' }}
+        run: |
+          SH=${{ github.event.inputs.shorts_script }}
+          python3 $SH prep out/base.mp4 snarr sh lines
+          npm i --silent gsap@3.12.5
+          for k in a b; do
+            mkdir -p hfs_$k && cp node_modules/gsap/dist/gsap.min.js hfs_$k/
+            python3 hf/gen_captions.py sh/$k/lines.json hfs_$k 1080 1920
+            (cd hfs_$k && npx -y hyperframes@0.10.21 render --format webm --output ../sh/$k/captions_hf.webm 2>&1 | tail -3)
+          done
+          python3 $SH prep out/base.mp4 snarr sh mix
+          for k in a b; do ffmpeg -y -loglevel error -i sh/*-short-$k.mp4 -vf "fps=1/4,scale=270:-1,tile=5x3" -frames:v 1 sh/sheet_$k.jpg; done
+      - name: Push outputs
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          NAME=$(basename $EP); BR=outputs-$NAME-v2
+          git checkout --orphan $BR
+          git rm -rf . -q
+          mkdir -p o
+          if [ -f out/$NAME.mp4 ]; then
+            mkdir -p o/prev; cp out/prev/* o/prev/ 2>/dev/null || true
+            ffmpeg -y -loglevel error -i out/$NAME.mp4 -vf "fps=1/20,scale=640:-1" o/prev/p_%03d.jpg
+            cp out/*.srt out/description.txt o/
+            split -b 90M -d out/$NAME.mp4 o/$NAME.mp4.part
+          fi
+          [ -d sh ] && cp -r sh o/shorts && rm -f o/shorts/*/*.wav o/shorts/*/*.mp4 || true
+          [ -d sh ] && cp sh/*-short-*.mp4 o/ || true
+          git add o && git commit -qm "post outputs $NAME" && git push -f origin $BR

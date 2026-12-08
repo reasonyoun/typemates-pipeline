@@ -1,0 +1,9 @@
+manim==0.19.*
+faster-whisper>=1.0
+piper-tts>=1.2
+pyyaml>=6
+requests>=2.31
+kokoro-onnx>=0.4
+soundfile>=0.12
+chatterbox-tts>=0.1  # default narrator (user cloned voice); torch CPU wheels installed first in Actions
+numpy>=1.26

@@ -1,0 +1,30 @@
+name: sfx-fetch
+# Builds the licence-safe sound-effect library (assets/sfx) from Openverse.
+# CC0 / public domain / CC BY only (NC, ND, SA never requested). CC BY credits go into each video's description.
+on:
+  workflow_dispatch:
+    inputs:
+      per_kind:
+        description: "sounds per kind (whoosh, pop, click, appear, riser, impact)"
+        default: "3"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install numpy soundfile requests pyyaml
+      - name: Fetch from Openverse
+        run: python -m ff.sfx fetch --per-kind ${{ github.event.inputs.per_kind || '3' }}
+      - name: Commit library
+        run: |
+          git config user.name "typemates-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/sfx
+          git commit -m "sfx: library update $(date -u +%F) [skip ci]" || echo "nothing new"
+          git push

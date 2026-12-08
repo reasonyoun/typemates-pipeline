@@ -1,0 +1,119 @@
+name: render-episode
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode folder, e.g. episodes/s001-paper-fold"
+        required: true
+      tts:
+        description: "optional TTS override (kokoro = stand-in voice when the cloned-voice clip is unavailable)"
+        required: false
+        default: ""
+      upload:
+        description: "'no' = render only, skip the YouTube upload"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libpango1.0-dev libcairo2-dev pkg-config fonts-inter espeak-ng blender xvfb libegl1 libegl-mesa0 libgl1-mesa-dri
+      - name: Python deps (CPU torch for Chatterbox)
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy cython wheel setuptools
+          pip install pkuseg --no-build-isolation
+          pip install -r requirements.txt
+      - name: Cloned-voice reference clip
+        env:
+          VOICE_PASSPHRASE: ${{ secrets.VOICE_PASSPHRASE }}
+        run: |
+          if [ -f voice/ref_final.wav.gpg ] && [ -n "$VOICE_PASSPHRASE" ]; then
+            gpg --quiet --batch --yes --passphrase "$VOICE_PASSPHRASE" -o voice/ref_final.wav -d voice/ref_final.wav.gpg
+          else
+            echo "::warning::voice reference missing (voice/ref_final.wav.gpg + VOICE_PASSPHRASE); chatterbox narration will fail"
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/typemates
+            ~/.cache/huggingface
+          key: models-v1
+      - name: Which episodes
+        id: eps
+        run: |
+          if [ -n "${{ github.event.inputs.episode }}" ]; then
+            echo "list=${{ github.event.inputs.episode }}" >> $GITHUB_OUTPUT
+          else
+            echo "list=$(git diff --name-only HEAD~1 HEAD -- episodes | cut -d/ -f1-2 | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT
+          fi
+      - name: Produce
+        env:
+          FF_HF_CAPTIONS: "1"
+          FF_SAMPLES: "24"
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          for ep in ${{ steps.eps.outputs.list }}; do
+            [ -f "$ep/episode.yaml" ] && python -m ff.produce "$ep" ${{ github.event.inputs.tts && format('--tts {0}', github.event.inputs.tts) || '' }}
+          done
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Paper-label captions (HyperFrames, Whisper word timing) burned onto the picture
+        run: |
+          npm i --silent gsap@3.12.5
+          for ep in ${{ steps.eps.outputs.list }}; do
+            id=$(basename $ep); o="$ep/out"
+            [ -f "$o/$id.nocap.mp4" ] || continue
+            W=$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$o/$id.nocap.mp4")
+            H=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$o/$id.nocap.mp4")
+            rm -rf hfcap && mkdir hfcap && cp node_modules/gsap/dist/gsap.min.js hfcap/
+            python3 hf/gen_captions.py "$o/lines.json" hfcap $W $H
+            (cd hfcap && npx -y hyperframes@0.10.21 render --format webm --output "$GITHUB_WORKSPACE/$o/captions_hf.webm" 2>&1 | tail -5)
+            ffmpeg -y -loglevel error -i "$o/$id.nocap.mp4" -c:v libvpx-vp9 -i "$o/captions_hf.webm" \
+              -filter_complex "[0:v][1:v]overlay=format=auto:eof_action=pass,format=yuv420p[v]" -map "[v]" -map 0:a \
+              -c:v libx264 -preset medium -crf 18 -c:a copy "$o/$id.mp4"
+          done
+      - name: Upload to YouTube (private) + record id
+        if: ${{ github.event.inputs.upload != 'no' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          for ep in ${{ steps.eps.outputs.list }}; do
+            [ -f "$ep/out/$(basename $ep).mp4" ] && python -m ff.upload "$ep" --privacy private
+          done
+          git config user.name "typemates-bot"; git config user.email "actions@users.noreply.github.com"
+          git add episodes/*/UPLOADED.json 2>/dev/null || true
+          git commit -m "uploaded: record video ids [skip ci]" || echo "nothing to record"
+          git pull --rebase -q origin main || true
+          git push || true
+      - name: "Collect deliverables (small artifact, final mp4 only)"
+        if: always()
+        run: |
+          mkdir -p deliver
+          for ep in ${{ steps.eps.outputs.list }}; do
+            id=$(basename $ep)
+            for f in "$ep/out/$id.mp4" "$ep/out/$id.srt" "$ep/out/description.txt" "$ep/thumbnail.png"; do
+              [ -f "$f" ] && cp "$f" "deliver/$id.$(basename "$f" | sed "s/^$id\\.//")" || true
+            done
+          done
+          ls -la deliver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-${{ github.run_number }}
+          path: deliver/*
+          if-no-files-found: warn
+          retention-days: 30

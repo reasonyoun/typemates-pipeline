@@ -1,0 +1,4 @@
+episodes/*/out/
+__pycache__/
+*.pyc
+voice/*.wav

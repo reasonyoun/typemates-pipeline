@@ -1,0 +1,47 @@
+name: narrate-long
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episode folder", required: true}
+      tts: {description: "TTS override (blank = config default = cloned voice)", required: false, default: ""}
+      shards: {description: "unused label", required: false, default: "4"}
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: System deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libpango1.0-dev libcairo2-dev pkg-config
+      - name: Python deps (CPU torch for Chatterbox)
+        run: |
+          pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy cython wheel setuptools
+          pip install pkuseg --no-build-isolation
+          pip install -r requirements.txt
+      - name: Cloned-voice reference clip
+        env:
+          VOICE_PASSPHRASE: ${{ secrets.VOICE_PASSPHRASE }}
+        run: |
+          gpg --quiet --batch --yes --passphrase "$VOICE_PASSPHRASE" -o voice/ref_final.wav -d voice/ref_final.wav.gpg
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/typemates
+            ~/.cache/huggingface
+          key: models-v1
+      - name: Narrate shard
+        run: python -m ff.narrate "${{ github.event.inputs.episode }}" --shard ${{ matrix.shard }}/4 ${{ github.event.inputs.tts && format('--tts {0}', github.event.inputs.tts) || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-${{ matrix.shard }}
+          path: ${{ github.event.inputs.episode }}/out/audio/*.wav
+          retention-days: 14

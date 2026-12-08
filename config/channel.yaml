@@ -1,0 +1,72 @@
+channel: "Typemates"
+language: en
+
+# --- Voice -------------------------------------------------------------
+# Swap the narrator by changing `provider` only. Everything downstream
+# (timing, captions, render) reads the produced WAV files, not the provider.
+tts:
+  # 2026-12-07 HQ decision: paid TTS/API on hold -> free providers only (kokoro, piper).
+  # 2026-12-07 user decision: narrator = user's own cloned voice (orig10), Chatterbox TTS (MIT, free).
+  # Own-voice clone -> no AI-synthetic disclosure needed. No denoise (user preferred raw); loudness only.
+  provider: kokoro           # kokoro (free, start here) | piper (free) | chatterbox (needs a new reference voice, user decision) | espeak (test only)
+  chatterbox:
+    # Reference clip is NOT committed (public repo). Locally: put it at voice/ref_final.wav.
+    # In Actions: voice/ref_final.wav.gpg + secret VOICE_PASSPHRASE (see render.yml).
+    ref_wav: voice/ref_final.wav
+    exaggeration: 0.5
+    cfg_weight: 0.5
+    seed: 42
+    loudness_lufs: -14
+    gap_seconds: 0.12
+  kokoro:
+    voice: am_michael
+    speed: 1.1
+  piper:
+    voice: en_US-ryan-high   # downloaded from rhasspy/piper-voices on first run
+    length_scale: 0.95       # <1 = faster speech
+  google_chirp:
+    voice: en-US-Chirp3-HD-Charon   # needs GOOGLE_TTS_API_KEY secret (free tier, billing account required)
+  elevenlabs:
+    voice_id: ""             # user's cloned voice ID goes here once ready (ELEVENLABS_API_KEY secret)
+    model_id: eleven_multilingual_v2
+
+# --- Formats -----------------------------------------------------------
+formats:
+  short: {width: 1080, height: 1920, fps: 30, max_seconds: 59}
+  long:  {width: 1920, height: 1080, fps: 30, max_seconds: 900}
+
+blender:
+  render_scale: 0.667   # 720x1280 for Shorts, upscaled; full res is ~7.5 s/frame on 4 CPU cores
+
+captions:
+  whisper_model: base.en
+  max_words_per_line: 4   # phrase-level captions (user feedback 2026-12-08: word-by-word flicker is tiring)
+
+# --- Topic discovery ---------------------------------------------------
+discovery:
+  # Typemates: topics come from the cast bible, not trend scraping; seeds are for personality-trend ideas only.
+  reddit_subs: [mbti, infj, entp, INTP, ENFP, 16personalities, relationship_advice, roommates]
+  autocomplete_seeds:
+    - "when an enfp"
+    - "when an intp"
+    - "infj and"
+    - "estj roommate"
+    - "isfp in a group chat"
+    - "estp at a party"
+    - "why do introverts"
+    - "why do extroverts"
+    - "texting style of"
+    - "dating an"
+  min_score: 0.0
+  dedup_jaccard: 0.5
+
+# Same-day rules for Shorts (user rule 2026-12-07)
+schedule:
+  shorts_per_day: 1   # user 2026-12-07: one per day for now (policy first)
+    distinct_structure_in_row: true   # never the same Shorts structure twice in a row (5 structures rotate)
+
+# Script generation: ON HOLD (2026-12-07 HQ decision, no paid API). Scripts are written
+# by Claude in the project thread (youtube-agent skill review first) as episodes/<id>/episode.yaml. Block below unused.
+script:
+  model: claude-opus-5-5
+  min_sources: 3

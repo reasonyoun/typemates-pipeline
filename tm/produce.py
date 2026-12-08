@@ -72,15 +72,24 @@ def stage_audio(ep: Path, tts_override):
         sents = [x for x in re.split(r"(?<=[.!?…])\s+", b["say"].strip()) if x]
         if len(sents) <= 1:
             sx = b["say"].strip()
-            tts.synth(sx, wav, {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}, tts_override)
-            _pitch(wav, _prosody(sx)[1])
+            cbf = ep / "cb" / f"{b['id']}.s0.wav"
+            if cbf.exists():
+                run(["ffmpeg", "-y", "-loglevel", "error", "-i", cbf, "-ar", "24000", "-ac", "1", wav])
+            else:
+                tts.synth(sx, wav, {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}, tts_override)
+                _pitch(wav, _prosody(sx)[1])
         else:
             parts = []
             for i, sx in enumerate(sents):
                 sp = audio / f"{b['id']}.s{i}.wav"
-                sc = {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}
-                tts.synth(sx, sp, sc, tts_override)
-                _pitch(sp, _prosody(sx)[1])
+                cbf = ep / "cb" / f"{b['id']}.s{i}.wav"
+                if cbf.exists():
+                    run(["ffmpeg", "-y", "-loglevel", "error", "-i", cbf, "-ar", "24000", "-ac", "1", sp]); sc = None
+                else:
+                    sc = {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}
+                if sc:
+                    tts.synth(sx, sp, sc, tts_override)
+                    _pitch(sp, _prosody(sx)[1])
                 if i < len(sents) - 1:
                     gap = float(pc.get("sentence_gap", 0.35)) + (float(pc.get("sentence_q_extra", 0.25)) if sx.endswith(("?", "!")) else 0.0)
                     sg = audio / f"{b['id']}.s{i}g.wav"

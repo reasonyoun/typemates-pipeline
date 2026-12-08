@@ -31,10 +31,10 @@ blender:
   render_scale: 1.0
 
 pacing:
-  min_pad: 0.55        # seconds of silence after every line (user 2026-12-08: breathing room between lines)
-  question_extra: 0.15 # extra after ? and !
+  min_pad: 0.6        # seconds of silence after every line (user 2026-12-08: breathing room between lines)
+  question_extra: 0.1 # extra after ? and !
   last_pad: 0.5
-  sentence_gap: 0.4     # silence between sentences inside one line
+  sentence_gap: 0.45    # silence between sentences inside one line
   sentence_q_extra: 0.3 # extra after ? and !
 
 captions:

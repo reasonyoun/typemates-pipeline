@@ -31,6 +31,22 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
+def _prosody(sx):
+    """(speed, pitch ratio) per sentence for a bit of acting: questions lift, exclamations punch, trailing-off slows."""
+    w = len(sx.split())
+    if sx.endswith("..."): return 0.85, 0.97
+    if sx.endswith("!"): return (0.95 if w <= 2 else 1.0), 1.07
+    if sx.endswith("?"): return 0.95, 1.05
+    return (0.95 if w <= 2 else 1.0), 1.0
+
+
+def _pitch(wav, r):
+    if abs(r - 1.0) < 0.01: return
+    tmp = wav.with_suffix(".p.wav")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af", f"asetrate=24000*{r},aresample=24000,atempo={1/r:.4f}", tmp])
+    tmp.replace(wav)
+
+
 def load(ep: Path):
     return yaml.safe_load((ep / "episode.yaml").read_text(encoding="utf-8"))
 
@@ -55,12 +71,16 @@ def stage_audio(ep: Path, tts_override):
         pc = CFG.get("pacing", {})
         sents = [x for x in re.split(r"(?<=[.!?…])\s+", b["say"].strip()) if x]
         if len(sents) <= 1:
-            tts.synth(b["say"].strip(), wav, tcfg, tts_override)
+            sx = b["say"].strip()
+            tts.synth(sx, wav, {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}, tts_override)
+            _pitch(wav, _prosody(sx)[1])
         else:
             parts = []
             for i, sx in enumerate(sents):
                 sp = audio / f"{b['id']}.s{i}.wav"
-                tts.synth(sx, sp, tcfg, tts_override)
+                sc = {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}
+                tts.synth(sx, sp, sc, tts_override)
+                _pitch(sp, _prosody(sx)[1])
                 if i < len(sents) - 1:
                     gap = float(pc.get("sentence_gap", 0.35)) + (float(pc.get("sentence_q_extra", 0.25)) if sx.endswith(("?", "!")) else 0.0)
                     sg = audio / f"{b['id']}.s{i}g.wav"

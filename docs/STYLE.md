@@ -22,4 +22,4 @@ Each episode gets its own question, development and ending. Same template with s
 - Original dialogue and animation only: no slideshow, no narration-over-stills, no clip compilations, no reused endings.
 - No realistic AI people or real-person likeness. Characters are our own anime-3D cast.
 - ≥3 sources when a factual claim about type research is made; flag folk-psychology as "tendency".
-- Review the script with the youtube-agent skill, then `python -m ff.policy`, before rendering.
+- Review the script with the youtube-agent skill, then `python -m tm.policy`, before rendering.

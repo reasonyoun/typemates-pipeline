@@ -3,7 +3,7 @@
 HQ order 20261207-1655-junk-order-02 (2026-12-07).
 
 Library
-  `python -m ff.sfx fetch` searches Openverse (CC0 first, CC BY allowed with credit; NC/ND never),
+  `python -m tm.sfx fetch` searches Openverse (CC0 first, CC BY allowed with credit; NC/ND never),
   downloads, trims, band-limits to 400 Hz-4 kHz, peak-normalises and writes
   assets/sfx/<kind>/<id>.wav + assets/sfx/library.json (title, creator, license, URLs).
   Openverse is blocked from the cloud thread container, so this runs on GitHub Actions (sfx-fetch.yml).

@@ -1,0 +1,130 @@
+"""Typemates production, two stages around the PC Blender render.
+
+    python -m tm.produce audio episodes/<id> [--tts espeak]   # voices + timing + captions data
+    python -m tm.produce final episodes/<id>                  # picture.mp4 + audio + captions -> <id>.mp4
+
+audio  : policy gate -> per-character TTS (beat `voice:`) -> out/timing.json (beat start/duration for the
+         Blender shot script) -> Whisper word timing -> out/lines.json (HyperFrames phrase captions), srt
+final  : needs out/picture.mp4 (silent cast render from PC Blender, 1080x1920) and out/captions_hf.webm
+         (HyperFrames render of lines.json, optional) -> mix voices + sfx, -14 LUFS -> out/<id>.mp4 + description.txt
+Nothing is uploaded; upload only after the user approves (tm/upload.py).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import yaml
+
+from . import captions, policy, sfx, tts
+
+ROOT = Path(__file__).resolve().parent.parent
+CFG = yaml.safe_load((ROOT / "config" / "channel.yaml").read_text(encoding="utf-8"))
+
+
+def run(cmd):
+    print("+", " ".join(map(str, cmd)), flush=True)
+    subprocess.run(cmd, check=True)
+
+
+def load(ep: Path):
+    return yaml.safe_load((ep / "episode.yaml").read_text(encoding="utf-8"))
+
+
+def stage_audio(ep: Path, tts_override):
+    errs = policy.check(ep)
+    if errs:
+        raise SystemExit("policy gate failed:\n  - " + "\n  - ".join(errs))
+    spec = load(ep)
+    fmt = CFG["formats"]["short"]
+    out = ep / "out"; audio = out / "audio"
+    audio.mkdir(parents=True, exist_ok=True)
+    beats, t = [], 0.0
+    for b in spec["beats"]:
+        who = b.get("voice")
+        who = who[0] if isinstance(who, list) else who      # chorus lines: first speaker's voice
+        tcfg = CFG["tts"]
+        cv = tcfg.get("kokoro", {}).get("cast_voices", {}).get(who)
+        if cv:
+            tcfg = {**tcfg, "kokoro": {**tcfg["kokoro"], "voice": cv}}
+        wav = audio / f"{b['id']}.wav"
+        tts.synth(b["say"].strip(), wav, tcfg, tts_override)
+        pad = float(b.get("pad", 0.25))
+        if pad:
+            p = audio / f"{b['id']}.pad.wav"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af", f"apad=pad_dur={pad}", p])
+            p.replace(wav)
+        d = tts.duration(wav)
+        beats.append({"id": b["id"], "voice": who, "say": b["say"].strip(), "start": round(t, 3), "dur": round(d, 3),
+                      "screen": b.get("screen", "")})
+        t += d
+    if t > fmt["max_seconds"]:
+        raise SystemExit(f"too long: {t:.1f}s > {fmt['max_seconds']}s — tighten the script")
+    (out / "timing.json").write_text(json.dumps({"total": round(t, 3), "beats": beats}, indent=1, ensure_ascii=False), encoding="utf-8")
+    lst = out / "concat.txt"
+    lst.write_text("".join(f"file '{(audio / (b['id'] + '.wav')).as_posix()}'\n" for b in beats), encoding="utf-8")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out / "narration.wav"])
+    try:
+        words = captions.whisper_words_np(out / "narration.wav", CFG["captions"]["whisper_model"])
+    except Exception as e:  # noqa: BLE001
+        print("whisper unavailable, proportional timing:", e)
+        words = captions.proportional_words(beats)
+    lines = captions.group(words, CFG["captions"]["max_words_per_line"])
+    (out / "words.json").write_text(json.dumps(words), encoding="utf-8")
+    (out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    captions.write_srt(lines, out / f"{spec['id']}.srt")
+    print(f"AUDIO DONE {t:.1f}s -> {out}/timing.json (feed to the Blender shot script)")
+
+
+def stage_final(ep: Path):
+    spec = load(ep)
+    out = ep / "out"
+    pic = out / "picture.mp4"
+    if not pic.exists():
+        raise SystemExit(f"missing {pic}: render the cast in PC Blender first (see docs/PIPELINE.md)")
+    timing = json.loads((out / "timing.json").read_text(encoding="utf-8"))
+    beats, total = timing["beats"], timing["total"]
+    starts = {b["id"]: b["start"] for b in beats}
+    words = json.loads((out / "words.json").read_text(encoding="utf-8"))
+    cuts = [b["start"] for b in beats[1:]]
+    inputs = ["-i", pic, "-i", out / "narration.wav"]
+    fc, vlast = [], "0:v"
+    cap = out / "captions_hf.webm"
+    if cap.exists():
+        inputs += ["-c:v", "libvpx-vp9", "-i", cap]
+        fc.append("[0:v][2:v]overlay=format=auto:eof_action=pass[ov]"); vlast = "ov"
+    fc.append(f"[{vlast}]format=yuv420p[v]")
+    n = len([x for x in inputs if x == "-i"])
+    bus, cues, credits = sfx.build(spec, beats, starts, cuts, words, total, out)
+    inputs += ["-i", bus]
+    fc.append(f"[1:a]aresample=48000,asplit=2[nar][key];[{n}:a]aresample=48000[fx];"
+              f"[fx][key]sidechaincompress=threshold=0.05:ratio=2.5:attack=5:release=250[fxd];"
+              f"[nar][fxd]amix=inputs=2:duration=first:normalize=0[mx];[mx]loudnorm=I=-14:TP=-1.5[a]")
+    final = out / f"{spec['id']}.mp4"
+    run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+         "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+         "-ar", "48000", final])
+    src = "\n".join(f"- {s['title']}: {s['url']}" for s in spec.get("sources", []))
+    fx = sfx.credit_lines(credits)
+    fx_txt = ("\n\nSound effects (Openverse):\n" + "\n".join(fx)) if fx else ""
+    (out / "description.txt").write_text(
+        f"{spec['title']}\n\n{spec.get('description', '').strip()}\n\nSources:\n{src}{fx_txt}\n", encoding="utf-8")
+    print("FINAL DONE", final)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=["audio", "final"])
+    ap.add_argument("episode")
+    ap.add_argument("--tts", default=None)
+    a = ap.parse_args()
+    ep = Path(a.episode).resolve()
+    stage_audio(ep, a.tts) if a.stage == "audio" else stage_final(ep)
+
+
+if __name__ == "__main__":
+    main()

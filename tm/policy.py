@@ -8,7 +8,7 @@ Targets the risks that matter for a new automated channel:
   - missing sources or fact list
   - realistic synthetic media without the altered/synthetic disclosure
 
-    python -m ff.policy episodes/s001-paper-fold
+    python -m tm.policy episodes/t001-are-you-a-t
 """
 from __future__ import annotations
 

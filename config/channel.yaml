@@ -5,19 +5,7 @@ language: en
 # Swap the narrator by changing `provider` only. Everything downstream
 # (timing, captions, render) reads the produced WAV files, not the provider.
 tts:
-  # 2026-12-07 HQ decision: paid TTS/API on hold -> free providers only (kokoro, piper).
-  # 2026-12-07 user decision: narrator = user's own cloned voice (orig10), Chatterbox TTS (MIT, free).
-  # Own-voice clone -> no AI-synthetic disclosure needed. No denoise (user preferred raw); loudness only.
-  provider: kokoro           # kokoro (free, start here) | piper (free) | chatterbox (needs a new reference voice, user decision) | espeak (test only)
-  chatterbox:
-    # Reference clip is NOT committed (public repo). Locally: put it at voice/ref_final.wav.
-    # In Actions: voice/ref_final.wav.gpg + secret VOICE_PASSPHRASE (see render.yml).
-    ref_wav: voice/ref_final.wav
-    exaggeration: 0.5
-    cfg_weight: 0.5
-    seed: 42
-    loudness_lufs: -14
-    gap_seconds: 0.12
+  provider: kokoro           # kokoro (free, start here) | piper (free) | espeak (test only)
   kokoro:
     voice: am_michael
     speed: 1.1
@@ -32,11 +20,6 @@ tts:
   piper:
     voice: en_US-ryan-high   # downloaded from rhasspy/piper-voices on first run
     length_scale: 0.95       # <1 = faster speech
-  google_chirp:
-    voice: en-US-Chirp3-HD-Charon   # needs GOOGLE_TTS_API_KEY secret (free tier, billing account required)
-  elevenlabs:
-    voice_id: ""             # user's cloned voice ID goes here once ready (ELEVENLABS_API_KEY secret)
-    model_id: eleven_multilingual_v2
 
 # --- Formats -----------------------------------------------------------
 formats:

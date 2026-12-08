@@ -20,7 +20,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install numpy soundfile requests pyyaml
       - name: Fetch from Openverse
-        run: python -m ff.sfx fetch --per-kind ${{ github.event.inputs.per_kind || '3' }}
+        run: python -m tm.sfx fetch --per-kind ${{ github.event.inputs.per_kind || '3' }}
       - name: Commit library
         run: |
           git config user.name "typemates-bot"

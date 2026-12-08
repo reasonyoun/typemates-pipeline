@@ -1,6 +1,6 @@
 """One-time YouTube sign-in (OAuth device flow) -> prints the refresh token to put in GitHub Secrets.
 
-    YT_CLIENT_ID=... YT_CLIENT_SECRET=... python ff/ytauth.py
+    YT_CLIENT_ID=... YT_CLIENT_SECRET=... python tm/ytauth.py
 
 Shows a short code; open https://www.google.com/device on any device, sign in with the account that owns
 the channel, PICK THE "Typemates" channel when asked, press Allow. Needs only the Python standard library.

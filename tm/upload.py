@@ -1,6 +1,6 @@
 """Upload a rendered episode to YouTube with the Data API (runs in GitHub Actions, no PC needed).
 
-    python -m ff.upload episodes/s003-xxx [--privacy private|unlisted|public] [--dry-run]
+    python -m tm.upload episodes/s003-xxx [--privacy private|unlisted|public] [--dry-run]
 
 Reads   <ep>/out/<id>.mp4, <ep>/out/description.txt (line 1 = title), optional <ep>/thumbnail.png|jpg
 Writes  <ep>/UPLOADED.json (video id + time). If it already exists the upload is skipped (no duplicates).
@@ -35,7 +35,7 @@ def access_token() -> str:
         "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
         "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=60)
     if r.status_code != 200:
-        sys.exit(f"token refresh failed {r.status_code}: {r.text[:300]}  (refresh token expired? re-run ff/ytauth.py)")
+        sys.exit(f"token refresh failed {r.status_code}: {r.text[:300]}  (refresh token expired? re-run tm/ytauth.py)")
     return r.json()["access_token"]
 
 

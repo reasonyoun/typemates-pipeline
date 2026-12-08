@@ -1,0 +1,28 @@
+name: audio-stage
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episode folder, e.g. episodes/t001-are-you-a-t", required: true}
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install numpy && pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with: {path: "~/.cache/typemates ~/.cache/huggingface", key: models-v1}
+      - run: python -m tm.produce audio ${{ github.event.inputs.episode }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ github.run_number }}
+          path: |
+            ${{ github.event.inputs.episode }}/out/timing.json
+            ${{ github.event.inputs.episode }}/out/narration.wav
+            ${{ github.event.inputs.episode }}/out/lines.json
+            ${{ github.event.inputs.episode }}/out/words.json
+            ${{ github.event.inputs.episode }}/out/*.srt

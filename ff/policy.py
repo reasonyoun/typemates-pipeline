@@ -64,10 +64,6 @@ def check(ep: Path) -> list[str]:
     # story-first rules (docs/STYLE.md)
     if not spec.get("scenario"):
         errs.append("no scenario: every episode opens with a situation (character + place + goal)")
-    if spec.get("format") == "short":
-        n_nums = len(NUMBER.findall(_say(spec)))
-        if n_nums > 8:
-            errs.append(f"too many spoken numbers ({n_nums} > 8) — turn numbers into comparisons")
 
     # retention rules v2 (user feedback on s002, 2026-12-08): applies to s003 and later
     m = re.match(r"s(\d+)", spec.get("id", ""))

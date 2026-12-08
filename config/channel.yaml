@@ -44,34 +44,12 @@ formats:
   long:  {width: 1920, height: 1080, fps: 30, max_seconds: 900}
 
 blender:
-  render_scale: 0.667   # 720x1280 for Shorts, upscaled; full res is ~7.5 s/frame on 4 CPU cores
+  # Cast is rendered on the PC (Blender 5.x, typemates_cast_v1.blend), not in Actions.
+  render_scale: 1.0
 
 captions:
   whisper_model: large-v3   # user 2026-12-08: HyperFrames + Whisper large-v3 (faster-whisper); WhisperX alignment not wired yet
   max_words_per_line: 4   # phrase-level captions (user feedback 2026-12-08: word-by-word flicker is tiring)
-
-# --- Topic discovery ---------------------------------------------------
-discovery:
-  # Typemates: topics come from the cast bible, not trend scraping; seeds are for personality-trend ideas only.
-  reddit_subs: [mbti, infj, entp, INTP, ENFP, 16personalities, relationship_advice, roommates]
-  autocomplete_seeds:
-    - "when an enfp"
-    - "when an intp"
-    - "infj and"
-    - "estj roommate"
-    - "isfp in a group chat"
-    - "estp at a party"
-    - "why do introverts"
-    - "why do extroverts"
-    - "texting style of"
-    - "dating an"
-  min_score: 0.0
-  dedup_jaccard: 0.5
-
-# Same-day rules for Shorts (user rule 2026-12-07)
-schedule:
-  shorts_per_day: 1   # user 2026-12-07: one per day for now (policy first)
-    distinct_structure_in_row: true   # never the same Shorts structure twice in a row (5 structures rotate)
 
 # Script generation: ON HOLD (2026-12-07 HQ decision, no paid API). Scripts are written
 # by Claude in the project thread (youtube-agent skill review first) as episodes/<id>/episode.yaml. Block below unused.

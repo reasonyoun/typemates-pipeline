@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
+import json, re
 import shutil
 import subprocess
 from pathlib import Path
@@ -52,8 +52,24 @@ def stage_audio(ep: Path, tts_override):
         if cv:
             tcfg = {**tcfg, "kokoro": {**tcfg["kokoro"], "voice": cv}}
         wav = audio / f"{b['id']}.wav"
-        tts.synth(b["say"].strip(), wav, tcfg, tts_override)
         pc = CFG.get("pacing", {})
+        sents = [x for x in re.split(r"(?<=[.!?…])\s+", b["say"].strip()) if x]
+        if len(sents) <= 1:
+            tts.synth(b["say"].strip(), wav, tcfg, tts_override)
+        else:
+            parts = []
+            for i, sx in enumerate(sents):
+                sp = audio / f"{b['id']}.s{i}.wav"
+                tts.synth(sx, sp, tcfg, tts_override)
+                if i < len(sents) - 1:
+                    gap = float(pc.get("sentence_gap", 0.35)) + (float(pc.get("sentence_q_extra", 0.25)) if sx.endswith(("?", "!")) else 0.0)
+                    sg = audio / f"{b['id']}.s{i}g.wav"
+                    run(["ffmpeg", "-y", "-loglevel", "error", "-i", sp, "-af", f"apad=pad_dur={gap}", sg])
+                    sg.replace(sp)
+                parts.append(sp)
+            lst2 = audio / f"{b['id']}.sl.txt"
+            lst2.write_text("".join(f"file '{x.as_posix()}'\n" for x in parts))
+            run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst2, "-c", "copy", wav])
         pad = max(float(b.get("pad", 0.25)), float(pc.get("min_pad", 0.0)))
         if b["say"].strip().endswith(("?", "!")):
             pad += float(pc.get("question_extra", 0.0))

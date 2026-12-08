@@ -34,6 +34,8 @@ pacing:
   min_pad: 0.55        # seconds of silence after every line (user 2026-12-08: breathing room between lines)
   question_extra: 0.15 # extra after ? and !
   last_pad: 0.5
+  sentence_gap: 0.4     # silence between sentences inside one line
+  sentence_q_extra: 0.3 # extra after ? and !
 
 captions:
   whisper_model: large-v3   # user 2026-12-08: HyperFrames + Whisper large-v3 (faster-whisper); WhisperX alignment not wired yet

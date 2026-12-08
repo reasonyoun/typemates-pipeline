@@ -80,6 +80,29 @@ def stage_audio(ep: Path, tts_override):
     print(f"AUDIO DONE {t:.1f}s -> {out}/timing.json (feed to the Blender shot script)")
 
 
+def stage_words(ep: Path, heard_json: Path):
+    """Use WhisperX timing but the TRUE script text (ASR mishears names/type codes): per beat, align script words to heard words."""
+    out = ep / "out"
+    timing = json.loads((out / "timing.json").read_text(encoding="utf-8"))
+    heard = json.loads(heard_json.read_text(encoding="utf-8"))
+    words = []
+    for b in timing["beats"]:
+        t0, t1 = b["start"], b["start"] + b["dur"]
+        h = [w for w in heard if t0 - 0.05 <= (w["s"] + w["e"]) / 2 < t1]
+        words += captions.align_script(b["say"], h, t0, t1)
+    lines = captions.group(words, CFG["captions"]["max_words_per_line"])
+    spec = load(ep)
+    (out / "words.json").write_text(json.dumps(words), encoding="utf-8")
+    (out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    captions.write_srt(lines, out / f"{spec['id']}.srt")
+    cards = []
+    for sb, b in zip(spec["beats"], timing["beats"]):
+        if "card" in sb:
+            cards.append({"s": b["start"], "e": b["start"] + b["dur"] + 0.3, **sb["card"]})
+    (out / "cards.json").write_text(json.dumps(cards), encoding="utf-8")
+    print(f"WORDS DONE {len(words)} words, {len(lines)} caption lines, {len(cards)} cards")
+
+
 def stage_final(ep: Path):
     spec = load(ep)
     out = ep / "out"
@@ -118,12 +141,15 @@ def stage_final(ep: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["audio", "final"])
+    ap.add_argument("stage", choices=["audio", "words", "final"])
     ap.add_argument("episode")
     ap.add_argument("--tts", default=None)
+    ap.add_argument("--heard", default=None, help="WhisperX words json for the words stage")
     a = ap.parse_args()
     ep = Path(a.episode).resolve()
-    stage_audio(ep, a.tts) if a.stage == "audio" else stage_final(ep)
+    if a.stage == "audio": stage_audio(ep, a.tts)
+    elif a.stage == "words": stage_words(ep, Path(a.heard))
+    else: stage_final(ep)
 
 
 if __name__ == "__main__":

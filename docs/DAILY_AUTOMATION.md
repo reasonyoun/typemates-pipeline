@@ -4,6 +4,7 @@ Goal: one Short per day from topic research to "ready for approval", with every 
 
 ## Topics: invented every day, not a fixed list
 The user's examples are templates to learn from, not a rotation: "how a type acts in a situation", "what if the whole world were one type" (needs Blender crowds and extra characters), "how two types get along". Each day research finds new topics and new topic frames like these.
+- **Sources are many, none is the template:** web search, news and communities, Korean type culture, and several personality-type channels in Korean and English. `docs/TOPIC_PATTERNS.md` collects the frames found so far, one channel is just one input; add new frames from every research round.
 - **Where to look:** web search (news, communities, trends), Korean type culture, and other personality-type channels. Type system = the 16 types as described by 16Personalities. Other channels are format references only: no copied scenes, lines, layouts or characters.
 - **Out of bounds:** no 16Personalities (or MBTI) trademark, logo or characters in the channel name or art; types are tendencies, never verdicts; no one-sided villain types.
 - **Selection:** 3 candidates per day, each with hook line, the new angle, and sources; choose one by hook strength and difference from recent episodes. Rotate the five Shorts structures (never the same twice in a row) and check `topics/history` for repeats.

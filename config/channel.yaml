@@ -21,6 +21,14 @@ tts:
   kokoro:
     voice: am_michael
     speed: 1.1
+    # One distinct voice per cast member (beat field `voice: junie|theo|mara|kai|noor|rex`). Placeholders, swap after listening.
+    cast_voices:
+      junie: af_nova      # ENFP, bright, fast
+      theo:  am_adam      # INTP, dry, flat
+      mara:  af_kore      # ESTJ, firm
+      kai:   am_liam      # ISFP, soft, slow
+      noor:  bf_emma      # INFJ, calm, warm
+      rex:   am_puck      # ESTP, loud, playful
   piper:
     voice: en_US-ryan-high   # downloaded from rhasspy/piper-voices on first run
     length_scale: 0.95       # <1 = faster speech

@@ -38,7 +38,11 @@ def main():
             continue
         print(f"[{k}] {b['id']}: {b['say'][:60]}", flush=True)
         raw = audio / f"{b['id']}.raw.wav"
-        tts.synth(b["say"].strip(), raw, CFG["tts"], a.tts)
+        tcfg = CFG["tts"]
+        cv = tcfg.get("kokoro", {}).get("cast_voices", {}).get(b.get("voice"))
+        if cv:  # per-character voice (kokoro)
+            tcfg = {**tcfg, "kokoro": {**tcfg["kokoro"], "voice": cv}}
+        tts.synth(b["say"].strip(), raw, tcfg, a.tts)
         shift = {}.get(b.get("voice"))
         if shift:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",

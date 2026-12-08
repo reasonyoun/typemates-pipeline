@@ -1,0 +1,65 @@
+id: e002-the-one
+format: short
+structure: "group-chat"   # 단톡방편 (e001 was intro-trend; never the same structure twice in a row)
+note: >
+  Typemates EP02, auto-selected 2026-12-09. Everyday, friendly tone, no stats. Junie explains the Korean KakaoTalk
+  "1" (unread marker) and why being read-but-unanswered stings; the cast reacts on phones. Dot rig B only.
+  Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe (evening). Everyone on their phones; Noor behind counter."
+cast: [junie, theo, mara, rex, kai, noor]
+props: [phones, cups]
+voices: {junie: af_nova, theo: am_adam, mara: af_kore, kai: am_liam, noor: bf_emma, rex: am_puck}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box, inside safe margins"
+stamps:
+  Q: "'?' stamp"
+  DOT: "big '1' chat-bubble marker that pops into a check mark"
+title: "In Korea, one tiny number can ruin your night 📱"
+description: |
+  Junie sent one message. Theo opened it. Then... nothing. 📱
+  In Korea's most popular chat app, KakaoTalk, a small "1" stays next to your message until the other person opens it. When it vanishes and no reply comes, Koreans call it "ilgssip" - read and ignored. Leaving it unread is seen as the softer move. Everyone replies on a different clock, and none of the six types here is wrong. How fast do you answer? 👇
+
+  Sources:
+  - Seoul Start, KakaoTalk culture guide: https://seoulstart.com/guides/kakaotalk-culture
+  - Korea Support Guides (2026): https://koreasupportguides.blogspot.com/2026/05/kakaotalk-korean-social-behavior-digital-culture-2026.html
+  - Daum, Quirks of Korean dating (2022): https://v.daum.net/v/20220520143449247
+scenario: Corner Cup cafe. Junie shows her five friends the KakaoTalk "1" that disappeared after Theo opened her message and said nothing; each type reacts to being left on read or leaving others on read, and Theo's tiny reply lands the joke.
+core_message: In Korea a small "1" in KakaoTalk means unread, and it vanishing without a reply is a moment everyone feels differently.
+sources:
+  - {title: "Seoul Start: KakaoTalk culture guide", url: "https://seoulstart.com/guides/kakaotalk-culture"}
+  - {title: "Korea Support Guides (2026): KakaoTalk read visibility", url: "https://koreasupportguides.blogspot.com/2026/05/kakaotalk-korean-social-behavior-digital-culture-2026.html"}
+  - {title: "Daum: Quirks of Korean dating (2022)", url: "https://v.daum.net/v/20220520143449247"}
+facts:
+  - {claim: "In KakaoTalk a small number 1 beside a sent message disappears once the recipient opens it", source: "Seoul Start KakaoTalk guide"}
+  - {claim: "Reading a message without replying is treated as a meaningful slight in close relationships; leaving it unread is seen as less offensive", source: "Seoul Start KakaoTalk guide"}
+  - {claim: "Reply expectations vary by relationship: partners early on within minutes, close friends within an hour or two", source: "Seoul Start KakaoTalk guide (rough norms)"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: swipe_hand}
+  - {at: theo_1, off: 0.0, sound: keyboard_laptop, gain: 0.6}
+  - {at: junie_1, off: 0.0, sound: pop_soft}
+  - {at: mara_1, off: 0.0, sound: pop_soft}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: kai_1, off: 0.0, sound: pop_pluck}
+  - {at: junie_3, off: 0.0, sound: record_scratch, gain: 0.5}
+  - {at: theo_2, off: 0.0, sound: pop_soft}
+hashtags: "#shorts #INTP #ENFP"
+thumbnail: {shot: "Junie staring at phone with big '1' bubble", text: "STILL A '1'?"}
+beats:
+  - {id: hook_1, voice: junie, say: "In Korea, one tiny number can ruin your night.", pad: 0.15,
+     screen: "Junie holds phone up toward camera; a big '1' bubble pops beside it (pose: phone_out, face: worried)."}
+  - {id: junie_1, voice: junie, say: "It's the number in KakaoTalk. It disappears when someone opens your message.", pad: 0.2,
+     screen: "Junie taps phone; the '1' bubble pops into a check mark. Face: explaining."}
+  - {id: theo_1, voice: theo, say: "Sounds efficient.", pad: 0.1, screen: "Theo at laptop, face: neutral, doesn't look up."}
+  - {id: junie_2, voice: junie, say: "It disappeared an hour ago. He opened it. And said nothing.", pad: 0.25,
+     screen: "Junie flat face, points phone at Theo. Stamp Q over Theo."}
+  - {id: mara_1, voice: mara, say: "That's rude. Reply within the hour.", pad: 0.1, screen: "Mara face: stern, arms crossed."}
+  - {id: rex_1, voice: rex, say: "I never even open them. Number stays.", pad: 0.1, screen: "Rex hand up, face: grin."}
+  - {id: noor_1, voice: noor, say: "Maybe he's thinking about what to say.", pad: 0.1, screen: "Noor behind counter, gentle smile, slides cup forward."}
+  - {id: kai_1, voice: kai, say: "Did I do something wrong?", pad: 0.1, screen: "Kai seated, face: worried, holds phone."}
+  - {id: junie_3, voice: junie, say: "You all just made it worse.", pad: 0.3, screen: "Junie close-up, face: deadpan."}
+  - {id: theo_2, voice: theo, say: "I was typing. It took a while.", pad: 0.2, screen: "Theo finally looks up, holds phone toward Junie."}
+  - {id: junie_4, voice: junie, say: "An hour for what?", pad: 0.3, screen: "Junie face: surprised, leans in. Phone buzz: a single check mark pops."}
+  - {id: theo_3, voice: theo, say: "Okay.", pad: 0.6, screen: "Theo deadpan, holds phone out. Freeze. Caption 'How fast do YOU reply?'"}

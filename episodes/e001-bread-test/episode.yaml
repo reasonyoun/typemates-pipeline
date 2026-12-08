@@ -1,0 +1,81 @@
+id: e001-bread-test
+format: short
+structure: "intro-trend"   # Junie가 한국 유행을 친구들에게 해 보는 편 (구 t001 팩트체크편 대체)
+note: >
+  Typemates EP01 v2. User chose option A (2026-12-08 22:58 KST) after rejecting the fact-check version
+  ("too many numbers, not fun"). Everyday, friendly tone. NO stats/number cards on screen.
+  Junie tries Korea's viral "I was sad, so I bought bread" T/F test on all six; the twist catches Junie.
+  Art: dot rig B only (no new hand-drawn poses). Types are tendencies, no villain. 'MBTI' only in description.
+  Do not use woong.if footage or brand logos.
+location: "Corner Cup cafe (afternoon). Noor behind counter, Theo & Kai seated, Mara & Rex standing."
+cast: [junie, theo, mara, rex, kai, noor]
+props: [paper bread bag, laptop (Theo), cups (Kai, Noor), phone (Junie)]
+voices: {junie: af_nova, theo: am_adam, mara: af_kore, kai: am_liam, noor: bf_emma, rex: am_puck}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box, inside safe margins"
+stamps:   # simple overlay graphics, not data cards
+  T: "big 'T' rubber-stamp slam"
+  TF: "half T / half F stamp"
+  F: "'F' stamp with heart"
+  Q: "'?' stamp"
+  WIN: "gold sparkle"
+title: "Say this to your friends. Trust me 😭 #ENFP #INTP"
+description: |
+  Junie brought a test back from Seoul. One sentence. Six very different answers. 🍞☕
+  In Korea, a viral game uses the line "I was sad, so I bought bread" to guess whether a friend leans Thinking (T) or Feeling (F) in MBTI terms. "Are you a T?" became a playful tease for answers that sound too logical. It's a game, not a diagnosis. What would you answer? 👇
+
+  Sources:
+  - The Korea Herald (2024-11-12): https://www.koreaherald.com/article/3852647
+  - The Korea Times (2025-05-17): https://www.koreatimes.co.kr/amp/lifestyle/books/20250517/if-you-eat-bread-when-youre-sad-it-may-be-time-to-break-free-from-false-hunger
+scenario: Corner Cup cafe. Junie brings a viral Korean one-line test to her five friends; each answers differently, and the twist catches Junie herself.
+core_message: One sentence, six answers - in Korea a bread line became a playful way to tease thinking versus feeling.
+sources:
+  - {title: "The Korea Herald (2024-11-12): 'Are you a T?' trend", url: "https://www.koreaherald.com/article/3852647"}
+  - {title: "Asia News Network: 'Are you a T?' is a new put-down in South Korea", url: "https://asianews.network/are-you-a-t-is-a-new-put-down-in-south-korea/"}
+  - {title: "The Korea Times (2025-05-17): bread when you're sad", url: "https://www.koreatimes.co.kr/amp/lifestyle/books/20250517/if-you-eat-bread-when-youre-sad-it-may-be-time-to-break-free-from-false-hunger"}
+facts:
+  - {claim: "'Are you a T?' is a popular Korean quip teasing answers that sound too logical", source: "Korea Herald 2024-11-12; Asia News Network"}
+  - {claim: "Eating bread when sad is discussed in Korean media as emotional eating", source: "Korea Times 2025-05-17"}
+  - {claim: "UNVERIFIED: that the 'I was sad, so I bought bread' line is itself a viral T/F test in Korea. Keep the wording light ('a test going around') until a source is found.", source: "to confirm"}
+sfx:   # earshot cues (assets/sfx/earshot)
+  - {at: hook_1, off: 0.0, sound: swipe_hand}
+  - {at: setup, off: 0.0, sound: cloth_rustle, gain: 0.7}
+  - {at: junie_t, off: 0.0, sound: pop_soft}
+  - {at: junie_tf, off: 0.0, sound: pop_soft}
+  - {at: junie_f, off: 0.0, sound: pop_pluck}
+  - {at: junie_q, off: 0.0, sound: pop_soft}
+  - {at: kai_1, off: 0.0, sound: cup_set}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: junie_win, off: 0.0, sound: bell_desk, gain: 0.5}
+  - {at: all_1, off: 0.0, sound: gasp_breath}
+  - {at: junie_3, off: 0.6, sound: record_scratch, gain: 0.6}
+  - {at: loop, off: 0.0, sound: swipe_hand}
+hashtags: "#shorts #ENFP #INTP"
+thumbnail: {shot: "Junie holding bread bag, Theo deadpan", text: "WHAT KIND?!"}
+beats:
+  - {id: hook_1, voice: junie, say: "In Korea, one sentence tells you if your friend has feelings.", pad: 0.15,
+     screen: "Junie walks in, holds phone out toward the group (pose: phone_out, face: excited)."}
+  - {id: hook_2, voice: rex, say: "Do I?", pad: 0.3, screen: "Rex face: surprised."}
+  - {id: setup, voice: junie, say: "It's a test everyone's doing. Ready? I was sad, so I bought bread.", pad: 0.35,
+     screen: "Junie raises hand holding bread bag prop (pose: hand_up, face: sad-acting). Caption line big."}
+  - {id: theo_1, voice: theo, say: "What kind of bread?", pad: 0.1, screen: "Theo seated at laptop, face: neutral, doesn't look up."}
+  - {id: junie_t, voice: junie, say: "T!", pad: 0.3, screen: "Junie points. Stamp T."}
+  - {id: mara_1, voice: mara, say: "Why were you sad? Wait, was it on sale?", pad: 0.1, screen: "Mara face: worried -> thinking."}
+  - {id: junie_tf, voice: junie, say: "Half T.", pad: 0.3, screen: "Stamp TF."}
+  - {id: kai_1, voice: kai, say: "Are you okay? Do you wanna talk?", pad: 0.1, screen: "Kai seated, puts cup down, face: worried."}
+  - {id: junie_f, voice: junie, say: "F! Protect him.", pad: 0.3, screen: "Junie reaches toward Kai (pose: hand_up). Stamp F."}
+  - {id: rex_1, voice: rex, say: "Can I have some?", pad: 0.1, screen: "Rex hand up, face: grin."}
+  - {id: junie_q, voice: junie, say: "That's not even a letter.", pad: 0.3, screen: "Stamp Q. Junie face: deadpan."}
+  - {id: noor_1, voice: noor, say: "Why were you sad? I'll make tea to go with the bread.", pad: 0.1,
+     screen: "Noor behind counter, smiles, slides cup forward."}
+  - {id: junie_win, voice: junie, say: "Noor wins.", pad: 0.35, screen: "Gold sparkle WIN on Noor."}
+  - {id: theo_2, voice: theo, say: "My turn. I was sad, so I bought bread.", pad: 0.1,
+     screen: "Theo holds out the bread bag toward Junie (pose: phone_out with bag)."}
+  - {id: junie_2, voice: junie, say: "Ooh, what kind?", pad: 0.4, screen: "Junie face: excited, instant."}
+  - {id: all_1, voice: [theo, mara, rex, kai, noor], say: "Are you a T?", pad: 0.2,
+     screen: "Wide shot all six; everyone turns to Junie. Brief freeze."}
+  - {id: junie_3, voice: junie, say: "No! I... wait.", pad: 0.3, screen: "Junie close-up, face: surprised."}
+  - {id: loop, voice: junie, say: "Okay, you try. I was sad, so I bought bread.", pad: 0.6,
+     screen: "Junie faces camera, holds bread bag out to viewer, same framing as hook_1. Caption 'What would YOU say?'"}

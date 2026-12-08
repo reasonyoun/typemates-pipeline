@@ -75,7 +75,7 @@ def stage_audio(ep: Path, tts_override):
             sx = b["say"].strip()
             cbf = ep / "cb" / f"{b['id']}.s0.wav"
             if cbf.exists():
-                run(["ffmpeg", "-y", "-loglevel", "error", "-i", cbf, "-ar", "24000", "-ac", "1", wav])
+                run(["ffmpeg", "-y", "-loglevel", "error", "-i", cbf, "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,loudnorm=I=-20:TP=-2:LRA=7,aresample=24000", "-ac", "1", wav])
             else:
                 tts.synth(sx, wav, {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}, tts_override)
                 _pitch(wav, _prosody(sx)[1])
@@ -85,7 +85,7 @@ def stage_audio(ep: Path, tts_override):
                 sp = audio / f"{b['id']}.s{i}.wav"
                 cbf = ep / "cb" / f"{b['id']}.s{i}.wav"
                 if cbf.exists():
-                    run(["ffmpeg", "-y", "-loglevel", "error", "-i", cbf, "-ar", "24000", "-ac", "1", sp]); sc = None
+                    run(["ffmpeg", "-y", "-loglevel", "error", "-i", cbf, "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,loudnorm=I=-20:TP=-2:LRA=7,aresample=24000", "-ac", "1", sp]); sc = None
                 else:
                     sc = {**tcfg, "kokoro": {**tcfg["kokoro"], "speed": _prosody(sx)[0]}}
                 if sc:

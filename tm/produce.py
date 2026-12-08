@@ -90,7 +90,15 @@ def stage_words(ep: Path, heard_json: Path):
         t0, t1 = b["start"], b["start"] + b["dur"]
         h = [w for w in heard if t0 - 0.05 <= (w["s"] + w["e"]) / 2 < t1]
         words += captions.align_script(b["say"], h, t0, t1)
-    lines = captions.group(words, CFG["captions"]["max_words_per_line"])
+    lines = []
+    ws = list(words)
+    for b in timing["beats"]:
+        n = len(b["say"].split())
+        bw, ws = ws[:n], ws[n:]
+        for ln in captions.group_balanced(bw, CFG["captions"]["max_words_per_line"]):
+            ln["who"] = b.get("voice") or ""
+            ln["all"] = isinstance(b.get("voice"), list) or b["id"].startswith("all")
+            lines.append(ln)
     spec = load(ep)
     (out / "words.json").write_text(json.dumps(words), encoding="utf-8")
     (out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")
@@ -123,10 +131,33 @@ def stage_final(ep: Path):
     fc.append(f"[{vlast}]format=yuv420p[v]")
     n = len([x for x in inputs if x == "-i"])
     bus, cues, credits = sfx.build(spec, beats, starts, cuts, words, total, out)
+    # earshot cues named in episode.yaml are laid on top of the automatic cues
+    import numpy as np, soundfile as sf
+    base, sr = sf.read(bus, always_2d=False)
+    base = base if base.ndim == 1 else base.mean(axis=1)
+    for c in spec.get("sfx", []):
+        y, ysr = sf.read(ROOT / "assets" / "sfx" / "earshot" / f"{c['sound']}.wav", always_2d=False)
+        y = (y if y.ndim == 1 else y.mean(axis=1)) * float(c.get("gain", 1.0))
+        if ysr != sr:
+            y = np.interp(np.linspace(0, len(y), int(len(y) * sr / ysr), endpoint=False), np.arange(len(y)), y)
+        i0 = int((starts[c["at"]] + float(c.get("off", 0))) * sr)
+        end = min(len(base), i0 + len(y))
+        if i0 < len(base):
+            base[i0:end] += y[:end - i0]
+    sf.write(bus, np.clip(base, -1, 1), sr)
     inputs += ["-i", bus]
     fc.append(f"[1:a]aresample=48000,asplit=2[nar][key];[{n}:a]aresample=48000[fx];"
               f"[fx][key]sidechaincompress=threshold=0.05:ratio=2.5:attack=5:release=250[fxd];"
-              f"[nar][fxd]amix=inputs=2:duration=first:normalize=0[mx];[mx]loudnorm=I=-14:TP=-1.5[a]")
+              f"[nar][fxd]amix=inputs=2:duration=first:normalize=0[mx]")
+    bgm = ep / "bgm.mp3"
+    if bgm.exists():   # background music from Openverse (credit in out/bgm_credit.txt), ducked under the voices
+        inputs += ["-stream_loop", "-1", "-i", bgm]
+        fc.append(f"[{n + 1}:a]aresample=48000,volume=0.16[m];[m][key2]sidechaincompress=threshold=0.04:ratio=6:attack=10:release=400[md];"
+                  f"[mx][md]amix=inputs=2:duration=first:normalize=0[mx2]")
+        fc[-2] = fc[-2].replace("asplit=2[nar][key]", "asplit=3[nar][key][key2]")
+        fc.append("[mx2]loudnorm=I=-14:TP=-1.5[a]")
+    else:
+        fc.append("[mx]loudnorm=I=-14:TP=-1.5[a]")
     final = out / f"{spec['id']}.mp4"
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
          "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k",

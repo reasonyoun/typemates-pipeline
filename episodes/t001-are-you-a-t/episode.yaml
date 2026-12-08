@@ -31,6 +31,22 @@ description: |
   - CNN (2022), via KTVZ: https://ktvz.com/?p=918840
   - Asia Business Daily (2022-07-25), Ministry of Employment and Labor survey: https://view.asiae.co.kr/en/article/2022072109350932773
   - The Korea Herald (2024-11-12): https://www.koreaherald.com/article/3852647
+sfx:   # earshot-made effects (assets/sfx/earshot); at = beat id, off = seconds after the beat starts
+  - {at: hook_1, off: 0.0, sound: swipe_hand}
+  - {at: hook_2, off: 0.05, sound: glass_tap}
+  - {at: hook_2, off: 0.55, sound: record_scratch, gain: 0.6}
+  - {at: list_1, off: 0.0, sound: pop_soft}
+  - {at: list_2, off: 0.0, sound: pop_soft}
+  - {at: list_3, off: 0.0, sound: pop_soft}
+  - {at: rex_1, off: 0.0, sound: pop_pluck}
+  - {at: kai_1, off: 0.0, sound: cloth_rustle, gain: 0.7}
+  - {at: theo_1, off: 0.0, sound: keyboard_laptop}
+  - {at: junie_2, off: 0.0, sound: slide_panel}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: kai_2, off: 0.0, sound: pop_soft}
+  - {at: all_1, off: 0.0, sound: gasp_breath}
+  - {at: theo_4, off: 0.8, sound: laugh_crowd, gain: 0.5}
+  - {at: loop, off: 0.0, sound: swipe_hand}
 hashtags: "#shorts #ENFP #INTP"
 thumbnail:
   shot: "Junie shoving her phone at the camera, Theo frozen behind with coffee"

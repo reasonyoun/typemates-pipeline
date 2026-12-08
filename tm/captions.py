@@ -147,3 +147,27 @@ def align_script(script: str, heard: list[dict], t0: float, t1: float) -> list[d
         else:
             i += 1
     return [{"w": w, "s": float(s), "e": float(max(e, s + 0.05))} for w, s, e in zip(sw, st, en)]
+
+
+def group_balanced(words: list[dict], max_words: int = 5) -> list[dict]:
+    """Phrase captions: split at punctuation first, then split long phrases into even parts (no orphan words)."""
+    phrases, cur = [], []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[.?!,;:]$", w["w"]):
+            phrases.append(cur); cur = []
+    if cur:
+        phrases.append(cur)
+    # merge a lone short word into the next phrase when it does not end a sentence
+    merged = []
+    for p in phrases:
+        if merged and len(merged[-1]) == 1 and not re.search(r"[.?!]$", merged[-1][-1]["w"]):
+            merged[-1] += p
+        else:
+            merged.append(p)
+    out = []
+    for p in merged:
+        n = -(-len(p) // max_words)
+        size = -(-len(p) // n)
+        out += [p[i:i + size] for i in range(0, len(p), size)]
+    return [{"text": " ".join(x["w"] for x in l), "s": l[0]["s"], "e": l[-1]["e"], "words": l} for l in out]

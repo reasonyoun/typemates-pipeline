@@ -1,0 +1,21 @@
+name: bgm-fetch
+on:
+  workflow_dispatch:
+    inputs:
+      query: {description: "Openverse music search, e.g. 'lofi cafe'", required: true}
+      episode: {description: "episode folder, e.g. episodes/t001-are-you-a-t", required: true}
+permissions:
+  contents: write
+jobs:
+  bgm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install requests
+      - run: python -m tm.bgm_fetch "${{ github.event.inputs.query }}" bgm_out
+      - run: |
+          git config user.name "typemates-bot"; git config user.email "actions@users.noreply.github.com"
+          b=outputs-bgm-${{ github.run_number }}
+          git checkout -b $b && git add bgm_out && git commit -m "bgm: ${{ github.event.inputs.query }}" && git push origin $b

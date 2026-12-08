@@ -2,16 +2,17 @@
 
 Goal: one Short per day from topic research to "ready for approval", with every public step still approved by the user.
 
-## Series (topic types the user named)
-1. **Type behaviour**: "How an ISTP acts when ..." (cast sitcom, one situation).
-2. **What if the world ...**: "What if everyone were ISTP?", "A country of only ISTPs goes to war" (needs Blender crowds and extra characters).
-3. **Love / friendship**: how two types get along (couple structure).
-Rotate the five Shorts structures; never the same structure twice in a row; check against `topics/history` before choosing.
+## Topics: invented every day, not a fixed list
+The user's examples are templates to learn from, not a rotation: "how a type acts in a situation", "what if the whole world were one type" (needs Blender crowds and extra characters), "how two types get along". Each day research finds new topics and new topic frames like these.
+- **Where to look:** web search (news, communities, trends), Korean type culture, and other personality-type channels. Type system = the 16 types as described by 16Personalities. Other channels are format references only: no copied scenes, lines, layouts or characters.
+- **Out of bounds:** no 16Personalities (or MBTI) trademark, logo or characters in the channel name or art; types are tendencies, never verdicts; no one-sided villain types.
+- **Selection:** 3 candidates per day, each with hook line, the new angle, and sources; choose one by hook strength and difference from recent episodes. Rotate the five Shorts structures (never the same twice in a row) and check `topics/history` for repeats.
+- **Memory:** record what worked in `video-learnings.md`.
 
 ## Daily chain
 | # | Step | Where it runs | Output |
 |---|---|---|---|
-| 1 | Topic research (trends, Korean type culture, real reports; 3+ sources) | scheduled cloud task | 3 candidates with hook lines |
+| 1 | Topic research (web, Korean type culture, other type channels for format only; 3+ sources) | scheduled cloud task | 3 candidates with hook lines |
 | 2 | Pick one + script draft | Claude | `episodes/<id>/episode.yaml` |
 | 3 | youtube-agent review, `python -m tm.policy` | Claude | passed script |
 | 4 | Assets: backgrounds/props (Gemini via Aside), crowds and extra characters (Blender, cloud bpy), cast scene (dot rig) | Aside + cloud | `picture.mp4`, 1080x1920 |

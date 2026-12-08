@@ -1,0 +1,27 @@
+name: whisperx-words
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "episode folder, e.g. episodes/t001-are-you-a-t (needs audio_in/narration.wav)", required: true}
+permissions:
+  contents: write
+jobs:
+  words:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install whisperx
+      - run: python -m tm.whisperx_words ${{ github.event.inputs.episode }}/audio_in/narration.wav words_whisperx.json
+      - name: Publish result to a branch
+        run: |
+          git config user.name "typemates-bot"; git config user.email "actions@users.noreply.github.com"
+          b=outputs-whisperx-${{ github.run_number }}
+          git checkout -b $b
+          mkdir -p whisperx_out && mv words_whisperx.json whisperx_out/
+          git add whisperx_out && git commit -m "whisperx words" && git push origin $b

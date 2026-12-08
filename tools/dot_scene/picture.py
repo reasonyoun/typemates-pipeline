@@ -1,0 +1,189 @@
+# e001 "bread test" picture: dot B rig cast in the Gemini cafe, one camera per beat, lip sync from the voice track
+import json, os, subprocess, math, numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+PX = '/home/user/e001/px'; E = os.environ.get('E', '/mnt/project-files/typemates/e001_out'); OUT = os.environ.get('OUTD', '/home/user/e001/out'); os.makedirs(f'{OUT}/f', exist_ok=True)
+T = json.load(open(f'{E}/timing.json')); BEATS = T['beats']; TOTAL = T['total']
+HANDS = json.load(open(f'{PX}/hands.json'))
+FPS = 30; VW, VH = 1080, 1920
+BG = Image.open('/home/user/ep/bg/cafe_px.png').convert('RGBA'); WW, WH = BG.size
+FG = Image.new('RGBA', BG.size, (0, 0, 0, 0)); FG.paste(BG.crop((403, 183, WW, WH)), (403, 183))   # counter in front of Noor
+# ---- voice envelope -> mouth openness
+y, sr = sf.read(f'{E}/narration.wav', always_2d=False); y = y if y.ndim == 1 else y.mean(1)
+hop = sr // FPS; RMS = np.array([np.sqrt(np.mean(y[i * hop:(i + 1) * hop] ** 2)) for i in range(len(y) // hop + 1)])
+RMS = np.convolve(RMS, [0.25, 0.5, 0.25], 'same'); REF = np.percentile(RMS[RMS > 0.005], 80)
+def level(t):
+    i = min(len(RMS) - 1, int(t * FPS)); r = RMS[i] / REF
+    return 0 if r < 0.12 else 1 if r < 0.45 else 2 if r < 0.8 else 3
+# ---- cast layout (body centre x, feet y); seated = lower behind the table
+POS = {'mara': (98, 286), 'theo': (172, 322), 'junie': (246, 286), 'kai': (322, 322), 'rex': (396, 286), 'noor': (474, 274)}
+NAME = {k: k.capitalize() for k in POS}
+BOT, BCX = {}, {}
+for _w in POS:   # body bottom row and body centre column, measured on the rest frame (canvas padding independent)
+    _a = np.array(Image.open(f'{PX}/{_w.capitalize()}_rest_0.png'))[..., 3] > 0
+    _ys = np.where(_a.any(1))[0]; _xs = np.where(_a[_ys[0]:_ys[0] + 40].any(0))[0]
+    BOT[_w] = int(_ys[-1]); BCX[_w.capitalize()] = int((_xs[0] + _xs[-1]) / 2)
+def face_y(w): return POS[w][1] - BOT[w] + 31
+CACHE = {}
+def img(p):
+    if p not in CACHE: CACHE[p] = Image.open(p).convert('RGBA') if os.path.exists(p) else None
+    return CACHE[p]
+# ---- per-beat direction: pose, expression (eyes, silent mouth), camera
+D = {
+ 'hook_1':   dict(cam=('med', 'junie'), pose={'junie': 'hold'}, prop={'junie': 'phone'}, face={'junie': ('wide', 'grin')}, walk=True),
+ 'hook_2':   dict(cam=('close', 'rex'), face={'rex': ('wide', 'O')}),
+ 'setup':    dict(cam=('med', 'junie'), pose={'junie': 'handup'}, prop={'junie': 'bag'}, face={'junie': ('sad', 'frown')}),
+ 'theo_1':   dict(cam=('med', 'theo'), face={'theo': ('dead', 'flat')}),
+ 'junie_t':  dict(cam=('two', 209), pose={'junie': 'handup'}, face={'junie': ('n', 'grin'), 'theo': ('dead', 'flat')}, stamp=('T', 'theo')),
+ 'mara_1':   dict(cam=('close', 'mara'), face={'mara': ('sad', 'flat')}, face2={'mara': ('think', 'flat')}),
+ 'junie_tf': dict(cam=('med', 'mara'), face={'mara': ('think', 'flat')}, stamp=('TF', 'mara')),
+ 'kai_1':    dict(cam=('med', 'kai'), face={'kai': ('sad', 'half')}),
+ 'junie_f':  dict(cam=('two', 284), pose={'junie': 'reach'}, face={'junie': ('n', 'grin'), 'kai': ('sad', 'n')}, stamp=('F', 'kai')),
+ 'rex_1':    dict(cam=('med', 'rex'), pose={'rex': 'handup'}, face={'rex': ('n', 'grin')}),
+ 'junie_q':  dict(cam=('close', 'junie'), face={'junie': ('dead', 'flat')}, stamp=('Q', 'junie')),
+ 'noor_1':   dict(cam=('med', 'noor', -10), face={'noor': ('n', 'closed')}, cup=True),
+ 'junie_win': dict(cam=('med', 'noor', -10), face={'noor': ('blink', 'closed')}, stamp=('WIN', 'noor'), cupdone=True),
+ 'theo_2':   dict(cam=('med', 'theo'), pose={'theo': 'hold'}, prop={'theo': 'bag'}, face={'theo': ('dead', 'flat')}),
+ 'junie_2':  dict(cam=('close', 'junie'), face={'junie': ('wide', 'grin')}),
+ 'all_1':    dict(cam=('wide',), chorus=['theo', 'mara', 'rex', 'kai', 'noor'], face={'junie': ('wide', 'O')}),
+ 'junie_3':  dict(cam=('close', 'junie'), pose={'junie': 'react'}, face={'junie': ('wide', 'O')}, jump=True),
+ 'loop':     dict(cam=('med', 'junie'), pose={'junie': 'hold'}, prop={'junie': 'bag'}, face={'junie': ('n', 'grin')}),
+}
+SPEAK = {b['id']: (D[b['id']].get('chorus') or [b['voice']]) for b in BEATS}
+SE = {}
+def speech_end(b):
+    if b['id'] not in SE:
+        fr = [f for f in range(int(b['start'] * FPS), int((b['start'] + b['dur']) * FPS)) if level(f / FPS) > 0]
+        SE[b['id']] = (fr[-1] / FPS + 0.05) if fr else b['start'] + b['dur']
+    return SE[b['id']]
+PHASE = {'junie': 0, 'theo': 3, 'mara': 5, 'kai': 1, 'noor': 6, 'rex': 2}
+def hoff(n, body):   # frames rendered on a wider canvas: shift so the head lands where it is on the rest frame
+    k = body if body in HANDS[n] else 'rest_0'
+    return int(round(HANDS[n][k][2][0] - HANDS[n]['rest_0'][2][0])), int(round(HANDS[n][k][2][1] - HANDS[n]['rest_0'][2][1]))
+def sprite(who, b, t):
+    n = NAME[who]; d = D[b['id']]; tb = t - b['start']; talking = who in SPEAK[b['id']]
+    lv = level(t) if talking and tb < b['dur'] - b.get('pad', 0.1) + 0.05 else 0
+    pose = d.get('pose', {}).get(who)
+    if d.get('walk') and who == 'junie' and tb < 1.0: body, key = f'walk_{int(tb * 12) % 12}', None
+    elif pose: body = f'{pose}_0'
+    elif talking and lv: body = f'talk_{min(7, int(tb * 8)) if tb < 1 else 2 + int(tb * 8) % 6}'
+    else: body = 'rest_0'
+    im = img(f'{PX}/{n}_{body}.png') or img(f'{PX}/{n}_rest_0.png')
+    eyes, sil = d.get('face', {}).get(who, ('n', 'n'))
+    if 'face2' in d and who in d['face2'] and tb > b['dur'] * 0.5: eyes, sil = d['face2'][who]
+    if eyes == 'n' and int((t + PHASE[who] * 0.7) * 10) % 37 == 0: eyes = 'blink'
+    mouth = sil if lv == 0 else ['closed', 'closed', 'half', 'open'][lv]
+    fc = img(f'{PX}/face/{n}_{eyes}_{mouth}.png')
+    if fc is not None:
+        dx, dy = hoff(n, body); im = im.copy(); tmp = Image.new('RGBA', im.size, (0, 0, 0, 0)); tmp.paste(fc, (dx, dy)); im.alpha_composite(tmp)
+    return im, body
+# ---- props & stamps
+def mk(w, h, fn):
+    p = Image.new('RGBA', (w, h), (0, 0, 0, 0)); fn(ImageDraw.Draw(p)); return p
+PHONE = mk(11, 18, lambda d: (d.rounded_rectangle([0, 0, 10, 17], 2, fill=(40, 36, 48)), d.rectangle([1, 2, 9, 15], fill=(255, 214, 120)),
+                               d.rectangle([3, 6, 7, 11], fill=(214, 71, 107)), d.rectangle([4, 12, 6, 13], fill=(250, 246, 236))))
+def bag(d):
+    d.polygon([(2, 6), (15, 6), (16, 22), (1, 22)], fill=(196, 150, 96)); d.line([(2, 6), (15, 6)], fill=(160, 116, 70), width=1)
+    d.line([(1, 22), (16, 22)], fill=(150, 108, 64)); d.rectangle([5, 12, 12, 15], fill=(236, 212, 170))
+    d.rounded_rectangle([4, 0, 8, 8], 2, fill=(214, 150, 70), outline=(150, 92, 40)); d.rounded_rectangle([9, 1, 13, 8], 2, fill=(226, 166, 84), outline=(150, 92, 40))
+BAG = mk(18, 23, bag)
+CUP = mk(9, 8, lambda d: (d.rectangle([1, 1, 6, 7], fill=(246, 240, 230), outline=(120, 90, 70)), d.rectangle([7, 3, 8, 5], outline=(120, 90, 70)),
+                           d.line([(2, 2), (5, 2)], fill=(150, 100, 60))))
+TEA = mk(14, 11, lambda d: (d.ellipse([0, 8, 13, 10], fill=(236, 230, 220), outline=(120, 90, 70)), d.rounded_rectangle([2, 1, 10, 9], 2, fill=(246, 240, 230), outline=(120, 90, 70)),
+                             d.line([(3, 2), (9, 2)], fill=(170, 110, 70)), d.arc([8, 3, 13, 7], 270, 90, fill=(120, 90, 70))))
+LAPTOP = mk(30, 19, lambda d: (d.rectangle([2, 0, 27, 15], fill=(150, 156, 168), outline=(70, 72, 84)), d.ellipse([12, 5, 17, 10], fill=(200, 204, 214)),
+                                d.rectangle([0, 15, 29, 18], fill=(110, 114, 126))))
+def table(d):
+    d.rounded_rectangle([0, 0, 213, 12], 5, fill=(150, 96, 56), outline=(92, 58, 34)); d.line([(3, 3), (210, 3)], fill=(176, 120, 72))
+    d.rectangle([2, 12, 211, 17], fill=(120, 76, 44)); d.line([(2, 17), (211, 17)], fill=(80, 50, 30))
+    for x in (30, 176): d.rectangle([x, 18, x + 7, 64], fill=(92, 58, 34)); d.rectangle([x + 2, 18, x + 3, 64], fill=(120, 78, 46))
+TABLE = mk(214, 66, table)
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+def stamp(kind):
+    s = Image.new('RGBA', (40, 40), (0, 0, 0, 0)); d = ImageDraw.Draw(s)
+    col = {'T': (40, 150, 230), 'TF': (150, 110, 230), 'F': (236, 72, 120), 'Q': (120, 120, 130)}.get(kind, (255, 200, 40))
+    if kind == 'WIN':
+        for (x, y, r) in [(20, 18, 12), (7, 8, 5), (33, 30, 6), (31, 6, 4)]:
+            d.polygon([(x, y - r), (x + r * .3, y - r * .3), (x + r, y), (x + r * .3, y + r * .3), (x, y + r), (x - r * .3, y + r * .3), (x - r, y), (x - r * .3, y - r * .3)], fill=(255, 214, 60), outline=(170, 110, 20))
+        return s
+    d.ellipse([1, 1, 38, 38], fill=(255, 250, 240), outline=col, width=3)
+    fnt = ImageFont.truetype(FONT, 22 if kind != 'TF' else 15)
+    txt = {'T': 'T', 'F': 'F', 'Q': '?', 'TF': 'T|F'}[kind]
+    bb = d.textbbox((0, 0), txt, font=fnt); d.text((20 - (bb[2] + bb[0]) / 2, 19 - (bb[3] + bb[1]) / 2), txt, font=fnt, fill=col)
+    if kind == 'F': d.polygon([(30, 9), (33, 6), (36, 9), (33, 13)], fill=(236, 72, 120)); d.polygon([(30, 9), (27, 6), (24, 9), (27, 13)], fill=(236, 72, 120))
+    return s
+STAMPS = {k: stamp(k) for k in ['T', 'TF', 'F', 'Q', 'WIN']}
+def world(b, t):
+    d = D[b['id']]; tb = t - b['start']; c = BG.copy()
+    order = ['noor', 'mara', 'rex', 'theo', 'kai', 'junie']
+    for who in order:
+        im, body = sprite(who, b, t); n = NAME[who]; cx, fy = POS[who]
+        if who == 'junie' and d.get('walk') and tb < 1.0: cx = cx + int(60 * (1 - tb))
+        bob = 1 if (int(t * 2 + PHASE[who]) % 2 and body == 'rest_0') else 0
+        se = speech_end(b) - b['start']
+        if who in SPEAK[b['id']] and se < tb < se + 0.5: bob = 2 if int((tb - se) * 8) % 2 == 0 else 0   # nod in the pause
+        jump = -int(14 * math.sin(min(1, tb / 0.35) * math.pi)) if d.get('jump') and who == 'junie' and tb < 0.35 else 0
+        ox, oy = hoff(n, body); x = cx - BCX[n] - ox; y = fy - BOT[who] + bob + jump - oy
+        c.alpha_composite(im, (x, y))
+        pr = d.get('prop', {}).get(who)
+        if pr and body.split('_')[0] in ('hold', 'handup'):
+            hx, hy = HANDS[n][body][1]; P = PHONE if pr == 'phone' else BAG
+            c.alpha_composite(P, (int(x + hx - P.width / 2), int(y + hy - P.height + 4)))
+        if who == 'noor': c.alpha_composite(FG)
+        if who == 'theo':   # table in front of Theo and Kai (drawn after Theo, Kai drawn over table edge then table again)
+            pass
+    # table covers both seated characters' legs
+    c.alpha_composite(TABLE, (138, 238)); c.alpha_composite(LAPTOP, (158, 220)); c.alpha_composite(CUP, (334, 231))
+    # Noor's cup slides toward the room
+    k = 0 if not (d.get('cup') or d.get('cupdone')) else (1 if d.get('cupdone') else min(1, max(0, (tb - 0.8) / 0.6)))
+    c.alpha_composite(TEA, (int(486 - 22 * k), 182))
+    return c
+def screen(c, b, t):
+    d = D[b['id']]; cam = d['cam']; tb = t - b['start']
+    if cam[0] == 'wide':
+        out = Image.new('RGBA', (VW, VH))
+        back = c.crop((WW // 2 - 77, 13, WW // 2 + 77, 287)).resize((VW, VH), Image.NEAREST).filter(ImageFilter.GaussianBlur(18))
+        out.alpha_composite(ImageEnhance.Brightness(back).enhance(0.55)); out.alpha_composite(c.resize((WW * 2, WH * 2), Image.NEAREST), ((VW - WW * 2) // 2, 610))
+        return out, None
+    S = {'two': 7, 'med': 10, 'close': 14}[cam[0]]; cw, ch = VW / S, VH / S
+    cx = POS[cam[1]][0] + (cam[2] if len(cam) > 2 else 0) if isinstance(cam[1], str) else cam[1]
+    fy = face_y(cam[1]) if isinstance(cam[1], str) else 158
+    y0 = min(WH - ch, max(0, fy - {'two': 0.43, 'med': 0.38, 'close': 0.40}[cam[0]] * ch)); x0 = min(WW - cw, max(0, cx - cw / 2))
+    x0, y0 = int(round(x0)), int(round(y0))
+    return c.crop((x0, y0, x0 + int(round(cw)), y0 + int(round(ch)))).resize((VW, VH), Image.NEAREST), (x0, y0, S)
+def stamp_on(out, b, t, geo):
+    d = D[b['id']]
+    if 'stamp' not in d: return out
+    kind, who = d['stamp']; tb = t - b['start'] - 0.2
+    if tb < 0: return out
+    k = min(1, tb / 0.12); sc = 6 * (1.4 - 0.4 * k); st = STAMPS[kind]
+    big = st.resize((int(40 * sc), int(40 * sc)), Image.NEAREST).rotate(-12 if kind != 'WIN' else 0, resample=Image.NEAREST, expand=True)
+    if geo:
+        x0, y0, S = geo; side = 1 if POS[who][0] - x0 < (VW / S) / 2 else -1
+        fxs, fys = (POS[who][0] - x0) * S, (face_y(who) - y0) * S          # face centre on screen
+        px = fxs + side * (9 * S + big.width / 2); py = fys - 12 * S
+    else: px, py = VW / 2, VH / 2
+    px = min(VW - big.width / 2 - 30, max(big.width / 2 + 30, px)); py = min(VH * 0.66 - big.height / 2, max(VH * 0.26 + big.height / 2, py))
+    # QA: stamp box must not cover any visible face (face box ~ 13x15 world px)
+    if geo:
+        for w in POS:
+            fx_, fy_ = (POS[w][0] - x0) * S, (face_y(w) - y0) * S; hw, hh = 7 * S, 8 * S
+            if abs(px - fx_) < big.width / 2 + hw and abs(py - fy_) < big.height / 2 + hh and 0 < fx_ < VW:
+                QA.append(f"{b['id']} t={t:.2f}: stamp {kind} overlaps {w} face")
+    if kind == 'WIN' and int(t * 6) % 2: big = ImageEnhance.Brightness(big).enhance(1.25)
+    out.alpha_composite(big, (int(px - big.width / 2), int(py - big.height / 2)))
+    return out
+def beat_at(t):
+    for b in BEATS:
+        if b['start'] <= t < b['start'] + b['dur']: return b
+    return BEATS[-1]
+QA = []
+N = int(round(TOTAL * FPS))
+for fr in range(N):
+    t = fr / FPS; b = beat_at(t)
+    if b['id'] == 'all_1' and t > b['start'] + b['dur'] - 0.35: t = b['start'] + b['dur'] - 0.35   # brief freeze
+    o, geo = screen(world(b, t), b, t); o = stamp_on(o, b, t, geo)
+    o.convert('RGB').save(f'{OUT}/f/{fr:04d}.png')
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', f'{OUT}/f/%04d.png', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-t', f'{TOTAL:.3f}', f'{OUT}/picture.mp4'], check=True)
+print('frames', N, 'total', TOTAL)
+qa = sorted(set(q.split(' t=')[0] + ':' + q.split(':', 1)[1] for q in QA))
+print('STAMP-FACE QA:', 'PASS' if not qa else 'FAIL', *qa, sep='\n  ')

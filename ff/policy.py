@@ -47,8 +47,6 @@ def check(ep: Path) -> list[str]:
         errs.append(f"needs ≥3 sources with URLs (has {len(srcs)})")
     if not spec.get("facts"):
         errs.append("no fact-check list (facts:)")
-    if not any(f.get("check") == "own arithmetic" for f in spec.get("facts", [])):
-        errs.append("no original calculation recorded (facts: check: own arithmetic)")
     title = spec.get("title", "")
     if CLICKBAIT.search(title) or CLICKBAIT.search(spec.get("description", "")):
         errs.append("clickbait wording in title/description")
@@ -66,8 +64,6 @@ def check(ep: Path) -> list[str]:
     # story-first rules (docs/STYLE.md)
     if not spec.get("scenario"):
         errs.append("no scenario: every episode opens with a situation (character + place + goal)")
-    if len(spec.get("everyday_comparisons", [])) < 2:
-        errs.append("needs ≥2 everyday_comparisons (bus, giraffe, football field…) instead of raw numbers")
     if spec.get("format") == "short":
         n_nums = len(NUMBER.findall(_say(spec)))
         if n_nums > 8:

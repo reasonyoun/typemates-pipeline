@@ -1,0 +1,86 @@
+id: e001-korea-type-ad
+format: short
+field: type-culture sitcom (Korea)
+form: "fact-check episode: evidence cards, roommates pile on, twist where the skeptic is the proof"
+title: "Korea put THIS on a job ad? 😳 #ENFP #INTP"
+description: |
+  Junie just moved from Seoul and brought the receipts. Theo brought a spreadsheet. 📊☕
+  In South Korea, MBTI personality types show up on dating profiles, beer cans, and even a few job ads. It's more of a conversation starter than science, and this is our sitcom take on it.
+scenario: Corner Cup café. Junie, newly moved from Seoul, shows Theo a Korean job ad that bans two types. Theo fact-checks; the rest of the cast piles in; the twist lands on Theo.
+core_message: In Korea, personality types are less a test result than a shared way of talking.
+facts:
+- claim: A Seoul (Mapo) café job post said extroverts welcome and ENTJ/ESFJ could not apply; 8 shops on part-time job sites listed type as a condition
+  source: Kyunghyang Shinmun English edition, 2022-01-28
+- claim: About a third of profiles on one dating app list a type; a type-based blind-date game had 1.2 million downloads in its first week; a beer brand printed all 16 codes on cans
+  source: CNN (via KTVZ), 2022
+- claim: Ministry of Employment and Labor survey of 752 companies - 23 (3.1%) asked about type when hiring, 6 of those did not use the result
+  source: Asia Economy English edition, 2022-07-25
+- claim: 'The phrase "Are you a T?" is a popular Korean quip about lacking empathy'
+  source: Korea Herald, 2024-11-12
+sources:
+- title: Kyunghyang Shinmun English edition (2022-01-28)
+  url: https://www.khan.co.kr/en/article/202201281402477
+- title: CNN via KTVZ (2022)
+  url: https://ktvz.com/?p=918840
+- title: Asia Economy English edition (2022-07-25)
+  url: https://view.asiae.co.kr/en/article/2022072109350932773
+- title: Korea Herald (2024-11-12)
+  url: https://www.koreaherald.com/article/3852647
+beats:
+- id: hook
+  voice: junie
+  shot: cafe_phone_in_face
+  say: "A café in Seoul posted a job ad: ENTJs and ESFJs, don't apply."
+- id: hook_reply
+  voice: theo
+  shot: theo_cup_freeze
+  say: "...That's not real."
+- id: cards
+  voice: junie
+  shot: cards_popup
+  say: "Dating apps? A third of profiles list their type. A blind-date game by type? One point two million downloads in a week. There's beer with all sixteen codes on the cans."
+- id: rex
+  voice: rex
+  shot: rex_excited
+  say: "Wait. ESTP beer?"
+- id: mara
+  voice: mara
+  shot: mara_arms_crossed
+  say: "You'd still be hired. They wanted E's."
+- id: kai
+  voice: kai
+  shot: kai_apron_hide
+  say: "So I just don't apply anywhere."
+- id: theo_check
+  voice: theo
+  shot: theo_laptop_chart
+  say: "Okay. I checked. Government survey, seven hundred fifty-two companies. Only three percent asked about it when hiring."
+- id: junie_back
+  voice: junie
+  shot: laptop_tug
+  say: "So it IS on the forms! Three percent of EVERY company!"
+- id: noor
+  voice: noor
+  shot: noor_two_cups
+  say: "It's not really about forms. It's how people talk."
+- id: kai_t
+  voice: kai
+  shot: kai_gentle
+  say: "Like if you're too logical, they ask: Are you a T?"
+- id: theo_label
+  voice: theo
+  shot: theo_finger
+  say: "That's not an argument, that's a label. Statistically..."
+- id: all_t
+  voice: junie
+  shot: all_stare
+  say: "Are you a T?"
+  pad: 0.5
+- id: theo_oh
+  voice: theo
+  shot: theo_closeup
+  say: "I'm... oh."
+- id: ending
+  voice: junie
+  shot: cafe_phone_in_face
+  say: "Wanna see the café ad again?"

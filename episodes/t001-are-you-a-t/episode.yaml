@@ -48,15 +48,15 @@ facts:
   - {claim: "Labor ministry survey of 752 companies: 23 (3.1%) asked about type when hiring, 6 of those did not use the result", source: "Asia Business Daily, 2022-07-25"}
   - {claim: "'Are you a T?' is a popular Korean quip about lacking empathy", source: "Korea Herald, 2024-11-12"}
 beats:
-  - {id: hook_1, voice: junie, say: "A cafe in Seoul posted a job ad: ENTJs and ESFJs, don't apply.", pad: 0.2,
+  - {id: hook_1, voice: junie, card: {big: 'JOB AD', text: 'ENTJ · ESFJ: do not apply', tag: 'Kyunghyang, 2022'}, say: "A cafe in Seoul posted a job ad: ENTJs and ESFJs, don't apply.", pad: 0.2,
      screen: "Junie pushes phone into Theo's face. Phone shows our own recreated notice graphic (Korean + English subtitle), small tag 'Kyunghyang, 2022'."}
   - {id: hook_2, voice: theo, say: "That's not real.", pad: 0.3,
      screen: "Theo's cup freezes at his lips. Quick zoom on his face."}
-  - {id: list_1, voice: junie, say: "On one dating app, a third of the profiles list their type.", pad: 0.15,
+  - {id: list_1, voice: junie, card: {big: '1 in 3', text: 'dating profiles list a type', tag: 'CNN, 2022'}, say: "On one dating app, a third of the profiles list their type.", pad: 0.15,
      screen: "Junie counts on finger 1. Pop-up card: generic dating profile with four-letter badge. Tag 'CNN, 2022'."}
-  - {id: list_2, voice: junie, say: "A blind date game by type? One point two million downloads in a week.", pad: 0.15,
+  - {id: list_2, voice: junie, card: {big: '1.2M', text: 'downloads in one week', tag: 'CNN, 2022'}, say: "A blind date game by type? One point two million downloads in a week.", pad: 0.15,
      screen: "Finger 2. Pop-up card: generic phone game screen, '1.2M / week'."}
-  - {id: list_3, voice: junie, say: "There's beer with all sixteen codes on the cans.", pad: 0.3,
+  - {id: list_3, voice: junie, card: {big: '16 codes', text: 'one on every can', tag: 'CNN, 2022'}, say: "There's beer with all sixteen codes on the cans.", pad: 0.3,
      screen: "Finger 3. Pop-up card: plain beer can (no logo) with a four-letter code, 16 cans fanning out."}
   - {id: rex_1, voice: rex, say: "Wait. I get my own beer?", pad: 0.15,
      screen: "Rex leans into frame from the next table, eyes sparkling."}
@@ -64,7 +64,7 @@ beats:
      screen: "Mara, arms crossed, deadpan."}
   - {id: kai_1, voice: kai, say: "So I just... don't apply anywhere.", pad: 0.35,
      screen: "Kai half-hides behind his sage apron / mug. Three fast cuts total for rex/mara/kai."}
-  - {id: theo_1, voice: theo, say: "Okay, I checked. Government survey: only three point one percent of companies asked about it when hiring.", pad: 0.2,
+  - {id: theo_1, voice: theo, card: {big: '3.1%', text: 'of 752 companies asked', tag: 'Ministry of Labor, 2022'}, say: "Okay, I checked. Government survey: only three point one percent of companies asked about it when hiring.", pad: 0.2,
      screen: "Theo spins laptop. Bar chart with 3.1% highlighted. Chart caption '752 companies'. Tag 'Korea Ministry of Employment and Labor, 2022'."}
   - {id: junie_2, voice: junie, say: "So it IS on the forms!", pad: 0.1,
      screen: "Junie and Theo tug the laptop back and forth."}
@@ -72,7 +72,7 @@ beats:
      screen: "Theo holds up three fingers."}
   - {id: noor_1, voice: noor, say: "It's not really about forms. It's how people talk.", pad: 0.2,
      screen: "Noor sets two cups down between them, ending the tug-of-war."}
-  - {id: kai_2, voice: kai, say: "Like if you're too logical, people ask: are you a T?", pad: 0.2,
+  - {id: kai_2, voice: kai, card: {big: '"Are you a T?"', text: 'Korean quip for "no empathy"', tag: 'Korea Herald, 2024'}, say: "Like if you're too logical, people ask: are you a T?", pad: 0.2,
      screen: "Kai, quietly, over Noor's shoulder. Tag 'Korea Herald, 2024'."}
   - {id: theo_3, voice: theo, say: "That's not an argument, that's a label. Statistically speaking,", pad: 0.25,
      screen: "Theo raises one finger, starts explaining. Everyone slowly turns to look at him."}

@@ -24,7 +24,7 @@ stamps:   # simple overlay graphics, not data cards
 title: "Say this to your friends. Trust me 😭 #ENFP #INTP"
 description: |
   Junie brought a test back from Seoul. One sentence. Six very different answers. 🍞☕
-  In Korea, a viral game uses the line "I was sad, so I bought bread" to guess whether a friend leans Thinking (T) or Feeling (F) in MBTI terms. "Are you a T?" became a playful tease for answers that sound too logical. It's a game, not a diagnosis. What would you answer? 👇
+  In Korea, an online meme once used the line "I bought bread because I was sad" to guess whether a friend leans Thinking (T) or Feeling (F) in MBTI terms. "Are you a T?" became a playful tease for answers that sound too logical. It's a game, not a diagnosis. What would you answer? 👇
 
   Sources:
   - The Korea Herald (2024-11-12): https://www.koreaherald.com/article/3852647
@@ -38,7 +38,7 @@ sources:
 facts:
   - {claim: "'Are you a T?' is a popular Korean quip teasing answers that sound too logical", source: "Korea Herald 2024-11-12; Asia News Network"}
   - {claim: "Eating bread when sad is discussed in Korean media as emotional eating", source: "Korea Times 2025-05-17"}
-  - {claim: "UNVERIFIED: that the 'I was sad, so I bought bread' line is itself a viral T/F test in Korea. Keep the wording light ('a test going around') until a source is found.", source: "to confirm"}
+  - {claim: "A once-popular Korean online meme gauged reactions to 'I bought bread because I was sad' as a playful way to guess whether someone leans T (thinking) or F (feeling) - past tense in the article, no year given", source: "Korea Times 2025-05-17 (checked 2026-12-08)"}
 sfx:   # earshot cues (assets/sfx/earshot)
   - {at: hook_1, off: 0.0, sound: swipe_hand}
   - {at: setup, off: 0.0, sound: cloth_rustle, gain: 0.7}

@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json, re
 import shutil
+import sys
 import subprocess
 from pathlib import Path
 
@@ -216,6 +217,8 @@ def stage_final(ep: Path):
     (out / "description.txt").write_text(
         f"{spec['title']}\n\n{spec.get('description', '').strip()}\n\nSources:\n{src}{fx_txt}\n", encoding="utf-8")
     print("FINAL DONE", final)
+    run([sys.executable, "-m", "tm.qa", final, out / "qa", str(t_total) if (t_total := json.loads((out / "timing.json").read_text())["total"]) else ""])
+    print("QA sheets in", out / "qa", "- VIEW EVERY SHEET before reporting; fix arm/hand/face artifacts, never report unseen frames")
 
 
 def main():

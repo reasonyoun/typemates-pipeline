@@ -18,3 +18,8 @@ One Short a day, 40-60 s. Nothing goes public without the user's approval, and t
 
 ## After every episode
 Add a short retrospective (what worked, what broke, what the user said) to `video-learnings.md`, and fold repeated lessons into this file and `docs/STYLE.md`.
+
+## QA gate (user 2026-12-08: "AI 특유 오류는 스스로 잡아라")
+`produce final` ends by running `tm.qa` (length vs audio, freezes, sudden jumps, 0.5s contact sheets in out/qa/).
+Rule: view EVERY sheet and zoom on suspicious frames (arms/hands, faces, clipping, overlapping stamps/cards) BEFORE reporting.
+Also run `python -m tm.qa <picture.mp4> <dir>` on the silent scene as soon as the dot thread delivers it, and send fixes back.

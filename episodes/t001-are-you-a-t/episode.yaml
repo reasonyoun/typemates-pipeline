@@ -1,0 +1,84 @@
+id: t001-are-you-a-t
+format: short
+structure: "is-this-real"   # 쇼츠 구조 5종 중 '이거 진짜야?' 편 (첫 편이라 직전 편 없음)
+note: >
+  Typemates EP01. Junie brings proof of Korea's personality-type craze, Theo fact-checks it,
+  and the group's last line turns Theo into the proof. Script approved by user 2026-12-08 (option A),
+  youtube-agent pre/post review passed. Facts are 2022-2024 reports: show the year on every fact card.
+  Do NOT use woong.if footage or real brand logos (beer can, dating app, game are generic graphics).
+  Types are tendencies, not verdicts. 'MBTI' only in the description, titles/tags use type codes.
+location: "Corner Cup cafe, ground floor of the villa (afternoon)"
+cast: [junie, theo, mara, rex, kai, noor]
+voices:   # from pipeline thread (kokoro, provisional)
+  junie: af_nova
+  theo: am_adam
+  mara: af_kore
+  kai: am_liam
+  noor: bf_emma
+  rex: am_puck
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units (no word flashing), colored background box per speaker, inside safe margins"
+title: "Korea put THIS on a job ad? 😳 #ENFP #INTP"
+title_alt: "She said Korea hires by type. He fact-checked it. 🇰🇷"
+description: |
+  Junie just moved from Seoul and brought the receipts. Theo brought a spreadsheet. 📊☕
+  In South Korea, MBTI personality types show up on dating profiles, beer cans, and even a few job ads. It's more of a conversation starter than science, and this is our sitcom take on it.
+
+  Sources:
+  - Kyunghyang Shinmun (2022-01-28): https://www.khan.co.kr/en/article/202201281402477
+  - CNN (2022), via KTVZ: https://ktvz.com/?p=918840
+  - Asia Business Daily (2022-07-25), Ministry of Employment and Labor survey: https://view.asiae.co.kr/en/article/2022072109350932773
+  - The Korea Herald (2024-11-12): https://www.koreaherald.com/article/3852647
+hashtags: "#shorts #ENFP #INTP"
+thumbnail:
+  shot: "Junie shoving her phone at the camera, Theo frozen behind with coffee"
+  text: "DON'T APPLY?!"   # yellow text on dark navy box, inside safe area
+scenario: Corner Cup cafe. Junie, newly moved from Seoul, shows Theo a Korean job ad that bans two types; Theo fact-checks, the cast piles in, and the twist lands on Theo.
+core_message: In Korea, personality types are less a test result than a shared way of talking.
+sources:
+  - {title: "Kyunghyang Shinmun English edition (2022-01-28)", url: "https://www.khan.co.kr/en/article/202201281402477"}
+  - {title: "CNN via KTVZ (2022)", url: "https://ktvz.com/?p=918840"}
+  - {title: "Asia Business Daily (2022-07-25)", url: "https://view.asiae.co.kr/en/article/2022072109350932773"}
+  - {title: "Korea Herald (2024-11-12)", url: "https://www.koreaherald.com/article/3852647"}
+facts:
+  - {claim: "Seoul (Mapo) cafe job post: extroverts welcome, ENTJ/ESFJ could not apply; 8 shops on part-time job sites listed type as a condition", source: "Kyunghyang Shinmun, 2022-01-28"}
+  - {claim: "About a third of profiles on one dating app list a type; a type-based blind-date game had 1.2M downloads in week one; a beer brand printed all 16 codes on cans", source: "CNN, 2022"}
+  - {claim: "Labor ministry survey of 752 companies: 23 (3.1%) asked about type when hiring, 6 of those did not use the result", source: "Asia Business Daily, 2022-07-25"}
+  - {claim: "'Are you a T?' is a popular Korean quip about lacking empathy", source: "Korea Herald, 2024-11-12"}
+beats:
+  - {id: hook_1, voice: junie, say: "A cafe in Seoul posted a job ad: ENTJs and ESFJs, don't apply.", pad: 0.2,
+     screen: "Junie pushes phone into Theo's face. Phone shows our own recreated notice graphic (Korean + English subtitle), small tag 'Kyunghyang, 2022'."}
+  - {id: hook_2, voice: theo, say: "That's not real.", pad: 0.3,
+     screen: "Theo's cup freezes at his lips. Quick zoom on his face."}
+  - {id: list_1, voice: junie, say: "On one dating app, a third of the profiles list their type.", pad: 0.15,
+     screen: "Junie counts on finger 1. Pop-up card: generic dating profile with four-letter badge. Tag 'CNN, 2022'."}
+  - {id: list_2, voice: junie, say: "A blind date game by type? One point two million downloads in a week.", pad: 0.15,
+     screen: "Finger 2. Pop-up card: generic phone game screen, '1.2M / week'."}
+  - {id: list_3, voice: junie, say: "There's beer with all sixteen codes on the cans.", pad: 0.3,
+     screen: "Finger 3. Pop-up card: plain beer can (no logo) with a four-letter code, 16 cans fanning out."}
+  - {id: rex_1, voice: rex, say: "Wait. I get my own beer?", pad: 0.15,
+     screen: "Rex leans into frame from the next table, eyes sparkling."}
+  - {id: mara_1, voice: mara, say: "And you'd get the job. They wanted E's.", pad: 0.15,
+     screen: "Mara, arms crossed, deadpan."}
+  - {id: kai_1, voice: kai, say: "So I just... don't apply anywhere.", pad: 0.35,
+     screen: "Kai half-hides behind his sage apron / mug. Three fast cuts total for rex/mara/kai."}
+  - {id: theo_1, voice: theo, say: "Okay, I checked. Government survey: only three point one percent of companies asked about it when hiring.", pad: 0.2,
+     screen: "Theo spins laptop. Bar chart with 3.1% highlighted. Chart caption '752 companies'. Tag 'Korea Ministry of Employment and Labor, 2022'."}
+  - {id: junie_2, voice: junie, say: "So it IS on the forms!", pad: 0.1,
+     screen: "Junie and Theo tug the laptop back and forth."}
+  - {id: theo_2, voice: theo, say: "Three percent!", pad: 0.3,
+     screen: "Theo holds up three fingers."}
+  - {id: noor_1, voice: noor, say: "It's not really about forms. It's how people talk.", pad: 0.2,
+     screen: "Noor sets two cups down between them, ending the tug-of-war."}
+  - {id: kai_2, voice: kai, say: "Like if you're too logical, people ask: are you a T?", pad: 0.2,
+     screen: "Kai, quietly, over Noor's shoulder. Tag 'Korea Herald, 2024'."}
+  - {id: theo_3, voice: theo, say: "That's not an argument, that's a label. Statistically speaking,", pad: 0.25,
+     screen: "Theo raises one finger, starts explaining. Everyone slowly turns to look at him."}
+  - {id: all_1, voice: [junie, mara, rex, kai, noor], say: "Are you a T?", pad: 0.3,
+     screen: "Freeze 0.5s, wide shot of all six. Then close-up on Theo."}
+  - {id: theo_4, voice: theo, say: "I'm... oh.", pad: 0.3,
+     screen: "Theo realizes. Glasses slide down."}
+  - {id: loop, voice: junie, say: "Wanna see the cafe ad again?", pad: 0.6,
+     screen: "Junie raises the phone again, same framing as hook_1 (loop point)."}

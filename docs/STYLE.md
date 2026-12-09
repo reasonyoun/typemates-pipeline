@@ -20,6 +20,11 @@ Each episode gets its own question, development and ending. Same template with s
 
 ## Policy (always first)
 - Original dialogue and animation only: no slideshow, no narration-over-stills, no clip compilations, no reused endings.
-- No realistic AI people or real-person likeness. Characters are our own anime-3D cast.
+- No realistic AI people or real-person likeness. Characters are our own standardized 16-bit pixel-art cast (`assets/pixel_cast/`).
 - ≥3 sources when a factual claim about type research is made; flag folk-psychology as "tendency".
 - Review the script with the youtube-agent skill, then `python -m tm.policy`, before rendering.
+
+## Visual & Typography Spec (Nano Banana 16-bit Pixel Cast + Full-Res Captions)
+- **Character Sprite Pack (`assets/pixel_cast/<char>/`)**: unified 3.5-head 16-bit pixel sitcom style across all 6 regulars (`junie`, `theo`, `mara`, `kai` [long wavy dark-brown half-up bun + round glasses + sage apron], `noor`, `rex`). Each character has 4 full-body poses (`body_{idle,talk,prop,react}.png`) and 4 bust portraits (`bust_{closed,open,blink,shock}.png`), paired with `corner_cup_bg.png`.
+- **Renderer (`python -m tm.pixel_scene episodes/<id>`)**: automatically drives RMS syllable lip-sync, deterministic eye blinks, bounce/gesture transitions, 2-shot verdict cuts, and 6-cast chorus panels from `episode.yaml` + `timing.json` + `lines.json`.
+- **Crisp Full-Res Captions**: pixel art stays crisp via nearest-neighbor scaling while all captions, speaker badges (`JUNIE · ENFP`, etc.), top pills, and stamp stickers render at full 1080×1920 resolution on craft-paper cards (`#FFFDF7` fill, `#2E2520` outline, `#FCD34D` active-word highlight pill) using bundled `assets/fonts/Fredoka-Bold.ttf` and `Outfit-ExtraBold.ttf` (ASCII/Latin glyphs + vector star/heart accents; never raw emoji glyphs that could render as tofu boxes).

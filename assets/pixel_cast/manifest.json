@@ -1,0 +1,281 @@
+{
+  "characters": {
+    "junie": {
+      "bodies": {
+        "idle": {
+          "file": "junie/body_idle.png",
+          "w": 237,
+          "h": 520
+        },
+        "talk": {
+          "file": "junie/body_talk.png",
+          "w": 305,
+          "h": 520
+        },
+        "prop": {
+          "file": "junie/body_prop.png",
+          "w": 198,
+          "h": 520
+        },
+        "react": {
+          "file": "junie/body_react.png",
+          "w": 232,
+          "h": 520
+        }
+      },
+      "faces": {
+        "closed": {
+          "file": "junie/bust_closed.png",
+          "w": 396,
+          "h": 460
+        },
+        "open": {
+          "file": "junie/bust_open.png",
+          "w": 395,
+          "h": 460
+        },
+        "blink": {
+          "file": "junie/bust_blink.png",
+          "w": 395,
+          "h": 460
+        },
+        "shock": {
+          "file": "junie/bust_shock.png",
+          "w": 392,
+          "h": 460
+        }
+      }
+    },
+    "theo": {
+      "bodies": {
+        "idle": {
+          "file": "theo/body_idle.png",
+          "w": 201,
+          "h": 520
+        },
+        "talk": {
+          "file": "theo/body_talk.png",
+          "w": 248,
+          "h": 520
+        },
+        "prop": {
+          "file": "theo/body_prop.png",
+          "w": 194,
+          "h": 520
+        },
+        "react": {
+          "file": "theo/body_react.png",
+          "w": 234,
+          "h": 520
+        }
+      },
+      "faces": {
+        "closed": {
+          "file": "theo/bust_closed.png",
+          "w": 389,
+          "h": 460
+        },
+        "open": {
+          "file": "theo/bust_open.png",
+          "w": 391,
+          "h": 460
+        },
+        "blink": {
+          "file": "theo/bust_blink.png",
+          "w": 388,
+          "h": 460
+        },
+        "shock": {
+          "file": "theo/bust_shock.png",
+          "w": 388,
+          "h": 460
+        }
+      }
+    },
+    "kai": {
+      "bodies": {
+        "idle": {
+          "file": "kai/body_idle.png",
+          "w": 172,
+          "h": 520
+        },
+        "talk": {
+          "file": "kai/body_talk.png",
+          "w": 249,
+          "h": 520
+        },
+        "prop": {
+          "file": "kai/body_prop.png",
+          "w": 170,
+          "h": 520
+        },
+        "react": {
+          "file": "kai/body_react.png",
+          "w": 230,
+          "h": 520
+        }
+      },
+      "faces": {
+        "closed": {
+          "file": "kai/bust_closed.png",
+          "w": 388,
+          "h": 460
+        },
+        "open": {
+          "file": "kai/bust_open.png",
+          "w": 387,
+          "h": 460
+        },
+        "blink": {
+          "file": "kai/bust_blink.png",
+          "w": 387,
+          "h": 460
+        },
+        "shock": {
+          "file": "kai/bust_shock.png",
+          "w": 387,
+          "h": 460
+        }
+      }
+    },
+    "mara": {
+      "bodies": {
+        "idle": {
+          "file": "mara/body_idle.png",
+          "w": 177,
+          "h": 520
+        },
+        "talk": {
+          "file": "mara/body_talk.png",
+          "w": 271,
+          "h": 520
+        },
+        "prop": {
+          "file": "mara/body_prop.png",
+          "w": 217,
+          "h": 520
+        },
+        "react": {
+          "file": "mara/body_react.png",
+          "w": 231,
+          "h": 520
+        }
+      },
+      "faces": {
+        "closed": {
+          "file": "mara/bust_closed.png",
+          "w": 380,
+          "h": 460
+        },
+        "open": {
+          "file": "mara/bust_open.png",
+          "w": 376,
+          "h": 460
+        },
+        "blink": {
+          "file": "mara/bust_blink.png",
+          "w": 376,
+          "h": 460
+        },
+        "shock": {
+          "file": "mara/bust_shock.png",
+          "w": 378,
+          "h": 460
+        }
+      }
+    },
+    "noor": {
+      "bodies": {
+        "idle": {
+          "file": "noor/body_idle.png",
+          "w": 245,
+          "h": 520
+        },
+        "talk": {
+          "file": "noor/body_talk.png",
+          "w": 206,
+          "h": 520
+        },
+        "prop": {
+          "file": "noor/body_prop.png",
+          "w": 208,
+          "h": 520
+        },
+        "react": {
+          "file": "noor/body_react.png",
+          "w": 239,
+          "h": 520
+        }
+      },
+      "faces": {
+        "closed": {
+          "file": "noor/bust_closed.png",
+          "w": 442,
+          "h": 460
+        },
+        "open": {
+          "file": "noor/bust_open.png",
+          "w": 458,
+          "h": 460
+        },
+        "blink": {
+          "file": "noor/bust_blink.png",
+          "w": 456,
+          "h": 460
+        },
+        "shock": {
+          "file": "noor/bust_shock.png",
+          "w": 455,
+          "h": 460
+        }
+      }
+    },
+    "rex": {
+      "bodies": {
+        "idle": {
+          "file": "rex/body_idle.png",
+          "w": 226,
+          "h": 520
+        },
+        "talk": {
+          "file": "rex/body_talk.png",
+          "w": 263,
+          "h": 520
+        },
+        "prop": {
+          "file": "rex/body_prop.png",
+          "w": 277,
+          "h": 520
+        },
+        "react": {
+          "file": "rex/body_react.png",
+          "w": 246,
+          "h": 520
+        }
+      },
+      "faces": {
+        "closed": {
+          "file": "rex/bust_closed.png",
+          "w": 422,
+          "h": 460
+        },
+        "open": {
+          "file": "rex/bust_open.png",
+          "w": 420,
+          "h": 460
+        },
+        "blink": {
+          "file": "rex/bust_blink.png",
+          "w": 420,
+          "h": 460
+        },
+        "shock": {
+          "file": "rex/bust_shock.png",
+          "w": 420,
+          "h": 460
+        }
+      }
+    }
+  },
+  "background": "corner_cup_bg.png"
+}

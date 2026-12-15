@@ -1,0 +1,60 @@
+id: e003-christmas-date
+format: short
+structure: "couple"   # 커플편 (e002 was group-chat; e001 intro-trend; never the same structure twice in a row)
+note: >
+  Typemates EP03, auto-selected 2026-12-16. Everyday, friendly tone, almost no stats. Junie (ENFP) explains that in Korea
+  Christmas is date night, not family day; Theo (INTP) treats it as logistics; Mara (ESTJ) already booked; Noor (INFJ)
+  reads the feeling. Dialogue itself shows each type's tendency (user rule 2026-12-15). Dot rig B only.
+  Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe (evening), string lights and a small tree."
+cast: [junie, theo, mara, noor]
+props: [phones, cups, small cake]
+voices: {junie: af_nova, theo: am_adam, mara: af_kore, noor: bf_emma}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box with NAME - TYPE pill, inside safe margins"
+stamps:
+  Q: "'?' stamp"
+  HEART: "small heart pop on the cake"
+title: "In Korea, Christmas is a date night, not a family day 🎄"
+description: |
+  Junie thinks Christmas Eve means a date. Theo thinks it's just a Friday. 🎄
+  In Korea, Christmas is often treated like Valentine's Day with Santa: couples book dinners and hotels weeks ahead, and a strawberry cake from a bakery is the classic. Couples who got together on Sept 17 even hit their 100th day on Dec 25.
+  Spot the types: Junie (ENFP) leads with the feeling, Theo (INTP) leads with logic, Mara (ESTJ) already has the reservation, and Noor (INFJ) reads what's unsaid. Types are tendencies, not verdicts. Who plans your Christmas Eve? 👇
+
+  Sources:
+  - Korea JoongAng Daily, "Valentine's Day, with Santa": https://www.koreajoongangdaily.com/news/2024-12-21/why/WHY-Valentines-Day-with-Santa-How-Christmas-became-a-couples-holiday-in-Korea/2205575
+  - Korea Times, Christmas in Korea: dating, money and work: https://www.koreatimes.co.kr/opinion/20241222/christmas-in-korea-dating-money-and-work
+  - Daebak, Korean Christmas culture (couples, cake): https://daebak.co/blogs/magazine/korean-christmas-culture-couples-cake-kfc
+scenario: Corner Cup cafe. Junie asks Theo about Christmas Eve plans; each type answers in character (feelings, logic, schedule, quiet reading of the room); Theo turns out to have a tiny cake and a counting joke about day 1.
+core_message: In Korea Christmas is date night, and each type shows up for it differently.
+sources:
+  - {title: "Korea JoongAng Daily: Valentine's Day, with Santa", url: "https://www.koreajoongangdaily.com/news/2024-12-21/why/WHY-Valentines-Day-with-Santa-How-Christmas-became-a-couples-holiday-in-Korea/2205575"}
+  - {title: "Korea Times: Christmas in Korea, dating, money and work", url: "https://www.koreatimes.co.kr/opinion/20241222/christmas-in-korea-dating-money-and-work"}
+  - {title: "Daebak: Korean Christmas culture, couples and cake", url: "https://daebak.co/blogs/magazine/korean-christmas-culture-couples-cake-kfc"}
+facts:
+  - {claim: "Christmas in Korea is often compared to Valentine's Day with Santa; couples book dinners and hotels ahead", source: "Korea JoongAng Daily"}
+  - {claim: "Couples who got together on Sept 17 reach their 100th day on Dec 25 (day one counted as day 1)", source: "Korea JoongAng Daily; Daebak"}
+  - {claim: "A bakery strawberry cake is the usual Christmas Day centerpiece", source: "Daebak"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: theo_1, off: 0.0, sound: keyboard_laptop, gain: 0.6}
+  - {at: mara_1, off: 0.0, sound: pop_pluck}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: theo_3, off: 0.0, sound: pop_soft}
+hashtags: "#shorts #ENFP #INTP"
+thumbnail: {shot: "Junie holding a tiny cake toward Theo", text: "DAY ONE?"}
+beats:
+  - {id: hook_1, voice: junie, say: "In Korea, Christmas Eve is a date night. So, what are we doing?", pad: 0.15,
+     screen: "Junie leans over Theo's laptop, string lights behind (face: excited)."}
+  - {id: theo_1, voice: theo, say: "It's a Friday with extra lights.", pad: 0.1, screen: "Theo at laptop, face: neutral, doesn't look up."}
+  - {id: junie_1, voice: junie, say: "It's Valentine's Day with Santa! It's about the feeling!", pad: 0.2, screen: "Junie hands out, big face: pleading."}
+  - {id: theo_2, voice: theo, say: "Feelings don't fix a full restaurant.", pad: 0.1, screen: "Theo finally looks up, face: skeptical. Stamp Q."}
+  - {id: mara_1, voice: mara, say: "I booked ours in October. Hotels double their price.", pad: 0.1, screen: "Mara checks her planner, face: stern, satisfied."}
+  - {id: noor_1, voice: noor, say: "Junie isn't asking for dinner. She's asking if you want to be there.", pad: 0.2, screen: "Noor slides a cup forward, gentle smile."}
+  - {id: theo_3, voice: theo, say: "...Oh. Okay. That's the actual question.", pad: 0.25, screen: "Theo face: realizing, closes laptop."}
+  - {id: junie_2, voice: junie, say: "It is! Also, September seventeenth is Confession Day.", pad: 0.15, screen: "Junie face: surprised, then sheepish."}
+  - {id: theo_4, voice: theo, say: "Day one counts as one in Korea. So December twenty-fifth is day one hundred.", pad: 0.25, screen: "Theo holds out a small strawberry cake. HEART stamp pops."}
+  - {id: junie_3, voice: junie, say: "You counted?!", pad: 0.3, screen: "Junie close-up, face: stunned, hands on cheeks."}
+  - {id: theo_5, voice: theo, say: "I counted. Don't make it weird.", pad: 0.6, screen: "Theo deadpan, pushes cake closer. Freeze. Caption 'Who plans YOUR Christmas Eve?'"}

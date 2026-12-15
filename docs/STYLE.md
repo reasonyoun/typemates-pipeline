@@ -23,3 +23,6 @@ Each episode gets its own question, development and ending. Same template with s
 - No realistic AI people or real-person likeness. Characters are our own anime-3D cast.
 - ≥3 sources when a factual claim about type research is made; flag folk-psychology as "tendency".
 - Review the script with the youtube-agent skill, then `python -m tm.policy`, before rendering.
+
+## Type visibility rule (user 2026-12-15: "왜 mbti 관련 내용이 없어?")
+Every episode must make the personality types visible: speaker pills show "NAME · TYPE" (hf/gen_captions.py TYPE map), the description spells out which type reacted how (tendencies, not verdicts), and the thumbnail carries the type codes. Script review: at least two beats must be a clearly type-driven reaction.

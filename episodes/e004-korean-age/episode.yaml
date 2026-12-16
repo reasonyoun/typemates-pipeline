@@ -1,0 +1,62 @@
+id: e004-korean-age
+format: short
+structure: "is-this-true"   # "이거 진짜야?"편 (e003 couple, e002 group-chat, e001 intro-trend; never the same structure twice in a row)
+note: >
+  Typemates EP04, auto-selected 2026-12-17. Everyday, friendly tone, no stats beyond the date. Junie (ENFP) asks "is it true
+  Koreans got younger overnight?"; Theo (INTP) wants the source, Mara (ESTJ) explains the age-and-speech rule, Rex (ESTP) jumps to
+  free drinks, Noor (INFJ) names the kindness underneath. Dialogue itself shows each type's tendency. Dot rig B only.
+  Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe (afternoon), everyone at the long table with cups."
+cast: [junie, theo, mara, rex, noor]
+props: [cups, phone]
+voices: {junie: af_nova, theo: am_adam, mara: af_kore, noor: bf_emma, rex: am_puck}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box with NAME - TYPE pill, inside safe margins"
+stamps:
+  Q: "'?' stamp"
+  CHECK: "big green check mark pops on a phone screen"
+title: "Is it true Koreans got 2 years younger overnight? 🎂"
+description: |
+  Junie says every Korean got one or two years younger overnight. Theo wants proof. 🎂
+  It's true: on June 28, 2023, South Korea dropped its old age counting and made "international age" official. But the age question didn't disappear. In Korea, age still helps people choose how casually or politely to speak, so it often comes up early, and it's usually practical, not rude.
+  Spot the types: Junie (ENFP) brings the big claim, Theo (INTP) asks for the source, Mara (ESTJ) follows the speech rules, Rex (ESTP) goes straight to free drinks, and Noor (INFJ) reads the kindness behind it. Types are tendencies, not verdicts. How old would you be in Korean age? 👇
+
+  Sources:
+  - Fox 13, "Korean age abolished: how South Koreans became younger overnight": https://www.fox13seattle.com/news/korean-age-scrapped-south-koreans-became-younger-international-age-system
+  - TBS News, "Why asking how old are you isn't rude in South Korea": https://www.tbsnews.net/node/558554
+  - Talk To Me In Korean, "Why do Koreans ask how old are you so early": https://blog.talktomeinkorean.com/why-do-koreans-ask-how-old-are-you-so-early/
+scenario: Corner Cup cafe. Junie asks whether Koreans really got younger in 2023; each type reacts in character (source, rule, free drinks, kindness) and Theo's awkward answer to "how old are you?" lands the joke.
+core_message: Korea made everyone one or two years younger in 2023, yet age still shapes how people talk.
+sources:
+  - {title: "Fox 13: Korean age abolished", url: "https://www.fox13seattle.com/news/korean-age-scrapped-south-koreans-became-younger-international-age-system"}
+  - {title: "TBS News: Why asking how old are you isn't rude in South Korea", url: "https://www.tbsnews.net/node/558554"}
+  - {title: "Talk To Me In Korean: Why do Koreans ask how old are you so early", url: "https://blog.talktomeinkorean.com/why-do-koreans-ask-how-old-are-you-so-early/"}
+facts:
+  - {claim: "On June 28, 2023 South Korea made international age the official way to count age, making most people one or two years younger", source: "Fox 13"}
+  - {claim: "Age helps decide casual or polite speech, so asking it early is often practical rather than rude", source: "TBS News; Talk To Me In Korean"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: theo_1, off: 0.0, sound: keyboard_laptop, gain: 0.6}
+  - {at: theo_2, off: 0.0, sound: pop_pluck}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: junie_4, off: 0.0, sound: record_scratch, gain: 0.5}
+hashtags: "#shorts #ENFP #INTP"
+thumbnail: {shot: "Junie holding a phone with a green check, Theo skeptical", text: "WAIT, 2 YEARS?"}
+beats:
+  - {id: hook_1, voice: junie, say: "In 2023, every Korean got one or two years younger overnight. Is that true?", pad: 0.15,
+     screen: "Junie holds a phone toward camera, big '?' stamp, face: excited."}
+  - {id: theo_1, voice: theo, say: "Show me the source.", pad: 0.1, screen: "Theo at laptop, face: skeptical, doesn't look up."}
+  - {id: junie_1, voice: junie, say: "June twenty-eighth, 2023. The old age count was dropped. Everyone got younger.", pad: 0.2,
+     screen: "Junie taps phone; green CHECK pops. Face: proud."}
+  - {id: theo_2, voice: theo, say: "Okay. That is actually documented.", pad: 0.1, screen: "Theo finally looks up, face: surprised, closes laptop slightly."}
+  - {id: mara_1, voice: mara, say: "But we still ask age first. It decides who speaks casually.", pad: 0.1, screen: "Mara, stern, arms crossed, nods once."}
+  - {id: rex_1, voice: rex, say: "Wait, so I'm younger now? Then drinks are on you.", pad: 0.1, screen: "Rex hand up, face: grin."}
+  - {id: noor_1, voice: noor, say: "It isn't rude. It's how people decide to be kind to each other.", pad: 0.2, screen: "Noor behind counter, gentle smile, slides cup forward."}
+  - {id: theo_3, voice: theo, say: "So age is a lookup table for politeness. Efficient.", pad: 0.15, screen: "Theo face: thoughtful, taps temple."}
+  - {id: junie_2, voice: junie, say: "Okay, Theo. How old are you?", pad: 0.2, screen: "Junie leans in, face: playful. Stamp Q over Theo."}
+  - {id: theo_4, voice: theo, say: "Twenty-six.", pad: 0.25, screen: "Theo deadpan."}
+  - {id: junie_3, voice: junie, say: "Then I have to call you oppa now?", pad: 0.3, screen: "Junie close-up, face: delighted."}
+  - {id: theo_5, voice: theo, say: "Let's say we're the same age.", pad: 0.6, screen: "Theo deadpan, looks away. Freeze. Caption 'How old are YOU in Korean age?'"}

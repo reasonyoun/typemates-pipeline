@@ -2,3 +2,4 @@
 - e001 intro-trend: "Are you a T?" Korean first-meeting question (public 2026-12-09)
 - e002 group-chat: KakaoTalk "1" read receipt (public 2026-12-15)
 - e003 couple: Korean Christmas = date night, day-100 on Dec 25 (script 2026-12-16; candidates rejected: year-end sober gatherings [4-temperament], Korean slang "is it true?")
+- e004 is-this-true: Korean age abolished June 2023, age still sets speech level (script 2026-12-17; candidates rejected: year-end sober gatherings, Korean first-sunrise trips)

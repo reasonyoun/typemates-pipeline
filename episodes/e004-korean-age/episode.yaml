@@ -42,7 +42,7 @@ sfx:
   - {at: theo_2, off: 0.0, sound: pop_pluck}
   - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
   - {at: noor_1, off: 0.0, sound: cup_set}
-  - {at: junie_4, off: 0.0, sound: record_scratch, gain: 0.5}
+  - {at: junie_3, off: 0.0, sound: record_scratch, gain: 0.5}
 hashtags: "#shorts #ENFP #INTP"
 thumbnail: {shot: "Junie holding a phone with a green check, Theo skeptical", text: "WAIT, 2 YEARS?"}
 beats:

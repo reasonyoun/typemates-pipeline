@@ -1,0 +1,62 @@
+id: e005-three-day-resolution
+format: short
+structure: "four-temperaments"   # 4기질편 (e004 is-this-true, e003 couple, e002 group-chat, e001 intro-trend; never the same structure twice in a row)
+note: >
+  Typemates EP05, auto-selected 2026-12-23. Everyday, friendly tone. Korean word jaksim samil (a resolution that lasts three days).
+  Four temperaments react to New Year resolutions: Junie (ENFP, idealist) dreams big, Theo (INTP, rational) researches first,
+  Mara (ESTJ, guardian) schedules, Rex (ESTP, artisan) improvises; Noor (INFJ) offers the small-steps tip.
+  Dialogue itself shows each type's tendency. Dot rig B only. Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe (evening), a New Year calendar on the wall."
+cast: [junie, theo, mara, rex, noor]
+props: [cups, phone, planner]
+voices: {junie: af_nova, theo: am_adam, mara: af_kore, noor: bf_emma, rex: am_puck}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box with NAME - TYPE pill, inside safe margins"
+stamps:
+  Q: "'?' stamp"
+  CHECK: "green check mark pops on the planner"
+title: "Korea has a word for resolutions that last 3 days 🥲"
+description: |
+  New Year's resolutions: Junie dreams big, Theo researches first, Mara schedules, Rex improvises. 🥲
+  In Korea there's a word for a resolution that fades fast: jaksim samil, "a determined mind lasts three days." It's usually said with a laugh, and the usual advice is to start small and not quit after one slip. Even a Korean convenience store once ran a "Just 3 Days" challenge to cheer people on.
+  Spot the types: Junie (ENFP) goes for the big dream, Theo (INTP) researches the system first, Mara (ESTJ) builds the schedule, Rex (ESTP) improvises, and Noor (INFJ) suggests the gentle small step. Types are tendencies, not verdicts. What's your day-four plan? 👇
+
+  Sources:
+  - Sejong Korean, "Breaking free from jakshim samil": https://www.sejong.com.sg/breaking-free-from-jakshim-samil-make-your-resolutions-last/
+  - Asia Business Daily, "Even a three-day resolution is great... CU launches 'Just 3 Days Challenge'" (2022): https://view.asiae.co.kr/en/article/2022010207434679869
+  - Asia Business Daily, "Make your three-day resolution last three days" (2020): https://view.asiae.co.kr/en/article/2020012310171459385
+scenario: Corner Cup cafe on the eve of the new year. Junie announces the Korean word for three-day resolutions; each temperament shows how they start a resolution; Noor offers the small-steps tip and Theo's tiny timer lands the joke.
+core_message: Korea jokes that resolutions last three days, and small steps beat big promises.
+sources:
+  - {title: "Sejong Korean: Breaking free from jakshim samil", url: "https://www.sejong.com.sg/breaking-free-from-jakshim-samil-make-your-resolutions-last/"}
+  - {title: "Asia Business Daily: CU Just 3 Days Challenge (2022)", url: "https://view.asiae.co.kr/en/article/2022010207434679869"}
+  - {title: "Asia Business Daily: Make your three-day resolution last three days (2020)", url: "https://view.asiae.co.kr/en/article/2020012310171459385"}
+facts:
+  - {claim: "Jaksim samil is a Korean idiom meaning a determined mind lasts only three days, used for fading resolutions", source: "Sejong Korean; Asia Business Daily 2022"}
+  - {claim: "Advice: start with small specific habits and don't give up after a slip", source: "Sejong Korean; Asia Business Daily 2020"}
+  - {claim: "In January 2022 convenience store CU ran a Just 3 Days Challenge", source: "Asia Business Daily 2022"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: theo_2, off: 0.0, sound: keyboard_laptop, gain: 0.6}
+  - {at: mara_1, off: 0.0, sound: pop_pluck}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: theo_4, off: 0.0, sound: pop_soft}
+hashtags: "#shorts #ENFP #INTP"
+thumbnail: {shot: "Mara holding a planner with a green check, Rex waving", text: "DAY FOUR?"}
+beats:
+  - {id: hook_1, voice: junie, say: "In Korea, there's a word for New Year's resolutions that last three days.", pad: 0.15,
+     screen: "Junie holds a small New Year calendar toward camera, face: excited."}
+  - {id: theo_1, voice: theo, say: "Jaksim samil. A determined mind lasts three days.", pad: 0.1, screen: "Theo at laptop, face: neutral, doesn't look up."}
+  - {id: junie_1, voice: junie, say: "My plan is yoga, Korean class, and a novel by Friday!", pad: 0.2, screen: "Junie arms wide, face: dreamy."}
+  - {id: theo_2, voice: theo, say: "I'm researching the best habit app first. Day one is research.", pad: 0.1, screen: "Theo taps laptop, face: thoughtful. Stamp Q."}
+  - {id: mara_1, voice: mara, say: "Five a.m., planner, checklist. Missing one is not an option.", pad: 0.1, screen: "Mara holds a planner, stern. Green CHECK pops on it."}
+  - {id: rex_1, voice: rex, say: "I started yesterday. Skipping today. Tomorrow, who knows!", pad: 0.1, screen: "Rex hand up, face: grin."}
+  - {id: noor_1, voice: noor, say: "Maybe start small. Ten minutes a day is enough.", pad: 0.2, screen: "Noor behind counter, gentle smile, slides cup forward."}
+  - {id: theo_3, voice: theo, say: "One slip isn't failure. The second one is where habits break.", pad: 0.15, screen: "Theo face: surprised, closes laptop slightly."}
+  - {id: junie_2, voice: junie, say: "So we start again on day four?", pad: 0.2, screen: "Junie leans in, face: hopeful."}
+  - {id: mara_2, voice: mara, say: "Day four, six a.m.", pad: 0.1, screen: "Mara checks planner, nods once."}
+  - {id: rex_2, voice: rex, say: "Day four, brunch.", pad: 0.15, screen: "Rex grin, thumbs up."}
+  - {id: theo_4, voice: theo, say: "I set a timer. Ten minutes. Starting now.", pad: 0.6, screen: "Theo holds up phone with a timer, deadpan. Freeze. Caption 'What's YOUR day-four plan?'"}

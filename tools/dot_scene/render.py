@@ -19,6 +19,7 @@ if not CL:
     POSES['hold'] = [dict(arm=(2, -12), fore=(0, 140))]
     POSES['reach'] = [dict(arm=(2, -40), fore=(0, 20))]
 if N == 'Junie':
+    POSES['wide'] = [dict(arm=(22, -22), fore=(45, -45))]
     W_ = []
     for i in range(12):
         ph = i / 6 * 2 * math.pi; s_ = math.sin(ph)

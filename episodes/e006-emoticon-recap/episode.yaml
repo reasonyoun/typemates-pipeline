@@ -1,0 +1,61 @@
+id: e006-emoticon-recap
+format: short
+structure: "one-type-pov"   # 한 유형 시점 미니드라마 (e005 four-temperaments, e004 is-this-true, e003 couple, e002 group-chat; never the same structure twice in a row)
+note: >
+  Typemates EP06, auto-selected 2026-12-26. Everyday, friendly tone, no stats. Kakao's 2026 Emoticon Year-End Recap (released Dec 17) gives every
+  KakaoTalk user a result card with top expression keywords and badges; Koreans share it in group chats. Theo (INTP) POV: his top keyword is
+  "indifferent", but his third is "touched". Junie (ENFP) the warm gifter, Mara (ESTJ) asks for rank, Rex (ESTP) brags, Noor (INFJ) spots the quiet detail.
+  Dialogue itself shows each type's tendency. Dot rig B only. Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe (evening), phones on the table, Christmas lights still up."
+cast: [junie, theo, mara, rex, noor]
+props: [cups, phone]
+voices: {junie: af_nova, theo: am_adam, mara: af_kore, noor: bf_emma, rex: am_puck}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box with NAME - TYPE pill, inside safe margins"
+stamps:
+  Q: "'?' stamp"
+  HEART: "small heart pops over the phone"
+title: "Koreans are sharing their KakaoTalk year in emoticons 🫠"
+description: |
+  Theo's KakaoTalk year-end card says his top expression is "indifferent." Then Noor spots the third one. 🫠
+  Kakao just released its 2026 Emoticon Year-End Recap: it shows how many days you sent emoticons, your top character, your most-used expressions (like "bowing," "indifferent" or "touched") and where you rank among all users. Lots of Koreans are posting the result cards in group chats. Emoticons are also a big part of how people keep chats light and ease awkward moments.
+  Spot the types: Theo (INTP) treats his card like data, Junie (ENFP) gifts emoticons to everyone, Mara (ESTJ) asks for the ranking, Rex (ESTP) brags, and Noor (INFJ) notices the quiet detail. Types are tendencies, not verdicts. What's your top expression? 👇
+
+  Sources:
+  - Kakao, "2026 Emoticon Year-End Recap": https://www.kakaocorp.com/page/detail/12232?lang=ENG
+  - Digital Today, "Kakao releases 2026 emoticon year-end review": https://www.digitaltoday.co.kr/en/view/140570/kakao-releases-2026-emoticon-year-end-review
+  - Asia Business Daily, "Shouldn't Have Read" Essential Emoticons for Social Life (2024): https://view.asiae.co.kr/en/article/2024050915384690894
+scenario: Corner Cup cafe. Theo shows his KakaoTalk year-end recap card; his top keyword is "indifferent". Each friend reacts in a type-driven way. Noor points out his third keyword, "touched", and Theo quietly sends Junie a heart emoticon.
+core_message: Kakao's emoticon year-end recap is a new share-in-the-group-chat habit, and even the coolest sender has a soft side.
+sources:
+  - {title: "Kakao: 2026 Emoticon Year-End Recap", url: "https://www.kakaocorp.com/page/detail/12232?lang=ENG"}
+  - {title: "Digital Today: Kakao releases 2026 emoticon year-end review", url: "https://www.digitaltoday.co.kr/en/view/140570/kakao-releases-2026-emoticon-year-end-review"}
+  - {title: "Asia Business Daily: Essential Emoticons for Social Life (2024)", url: "https://view.asiae.co.kr/en/article/2024050915384690894"}
+facts:
+  - {claim: "Kakao released its 2026 Emoticon Year-End Recap on Dec 17, 2026", source: "Kakao; Digital Today"}
+  - {claim: "The recap shows days of sending emoticons, top character, expression keywords such as bowing, indifference and touched, and a percentile ranking", source: "Kakao; Digital Today"}
+  - {claim: "Users can save or share a result card and a monthly Emoticon Four-Cut image", source: "Kakao"}
+  - {claim: "Emoticons are described as softening tension and keeping workplace chats light", source: "Asia Business Daily 2024"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: junie_1, off: 0.0, sound: pop_pluck}
+  - {at: mara_1, off: 0.0, sound: pop_soft}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: theo_4, off: 0.0, sound: pop_pluck}
+hashtags: "#shorts #INTP #ENFP"
+thumbnail: {shot: "Theo holding a phone with a recap card, deadpan", text: "INDIFFERENT?"}
+beats:
+  - {id: hook_1, voice: theo, say: "Kakao's year-end recap says my top expression is indifferent.", pad: 0.15,
+     screen: "Theo holds a phone with a result card toward camera, face: deadpan."}
+  - {id: junie_1, voice: junie, say: "Mine says Emoticon Santa! I gifted everyone!", pad: 0.15, screen: "Junie waves her phone, face: excited."}
+  - {id: mara_1, voice: mara, say: "What's your ranking? If it's not top ten, why bother.", pad: 0.1, screen: "Mara arms crossed, stern, glances at phone. Stamp Q."}
+  - {id: rex_1, voice: rex, say: "Top one percent. Obviously.", pad: 0.1, screen: "Rex grin, thumbs up."}
+  - {id: theo_1, voice: theo, say: "Indifferent is just efficient. One emoticon covers every message.", pad: 0.15, screen: "Theo thoughtful, taps phone."}
+  - {id: noor_1, voice: noor, say: "Theo, look at your third word.", pad: 0.2, screen: "Noor behind counter, gentle smile, slides cup forward."}
+  - {id: theo_2, voice: theo, say: "Touched.", pad: 0.3, screen: "Theo close-up, face: surprised."}
+  - {id: junie_2, voice: junie, say: "That's the one you send me when I'm sad!", pad: 0.2, screen: "Junie leans in, face: happy."}
+  - {id: theo_3, voice: theo, say: "It was the closest match. Efficiency.", pad: 0.15, screen: "Theo avoids eye contact, face: flustered."}
+  - {id: theo_4, voice: theo, say: "Sending one now. Don't read into it.", pad: 0.6, screen: "Theo taps phone; Junie's phone buzzes; HEART pops. Freeze. Caption 'What's YOUR top expression?'"}

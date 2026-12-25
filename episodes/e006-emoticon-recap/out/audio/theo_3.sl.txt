@@ -1,0 +1,2 @@
+file '/tmp/tm/episodes/e006-emoticon-recap/out/audio/theo_3.s0.wav'
+file '/tmp/tm/episodes/e006-emoticon-recap/out/audio/theo_3.s1.wav'

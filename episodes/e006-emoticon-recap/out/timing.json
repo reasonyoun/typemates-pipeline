@@ -1,0 +1,85 @@
+{
+ "total": 37.71,
+ "beats": [
+  {
+   "id": "hook_1",
+   "voice": "theo",
+   "say": "Kakao's year-end recap says my top expression is indifferent.",
+   "start": 0.0,
+   "dur": 4.338,
+   "screen": "Theo holds a phone with a result card toward camera, face: deadpan."
+  },
+  {
+   "id": "junie_1",
+   "voice": "junie",
+   "say": "Mine says Emoticon Santa! I gifted everyone!",
+   "start": 4.338,
+   "dur": 4.991,
+   "screen": "Junie waves her phone, face: excited."
+  },
+  {
+   "id": "mara_1",
+   "voice": "mara",
+   "say": "What's your ranking? If it's not top ten, why bother.",
+   "start": 9.329,
+   "dur": 5.242,
+   "screen": "Mara arms crossed, stern, glances at phone. Stamp Q."
+  },
+  {
+   "id": "rex_1",
+   "voice": "rex",
+   "say": "Top one percent. Obviously.",
+   "start": 14.571,
+   "dur": 3.589,
+   "screen": "Rex grin, thumbs up."
+  },
+  {
+   "id": "theo_1",
+   "voice": "theo",
+   "say": "Indifferent is just efficient. One emoticon covers every message.",
+   "start": 18.16,
+   "dur": 5.549,
+   "screen": "Theo thoughtful, taps phone."
+  },
+  {
+   "id": "noor_1",
+   "voice": "noor",
+   "say": "Theo, look at your third word.",
+   "start": 23.709,
+   "dur": 2.676,
+   "screen": "Noor behind counter, gentle smile, slides cup forward."
+  },
+  {
+   "id": "theo_2",
+   "voice": "theo",
+   "say": "Touched.",
+   "start": 26.385,
+   "dur": 1.367,
+   "screen": "Theo close-up, face: surprised."
+  },
+  {
+   "id": "junie_2",
+   "voice": "junie",
+   "say": "That's the one you send me when I'm sad!",
+   "start": 27.752,
+   "dur": 2.8,
+   "screen": "Junie leans in, face: happy."
+  },
+  {
+   "id": "theo_3",
+   "voice": "theo",
+   "say": "It was the closest match. Efficiency.",
+   "start": 30.552,
+   "dur": 3.455,
+   "screen": "Theo avoids eye contact, face: flustered."
+  },
+  {
+   "id": "theo_4",
+   "voice": "theo",
+   "say": "Sending one now. Don't read into it.",
+   "start": 34.007,
+   "dur": 3.703,
+   "screen": "Theo taps phone; Junie's phone buzzes; HEART pops. Freeze. Caption 'What's YOUR top expression?'"
+  }
+ ]
+}

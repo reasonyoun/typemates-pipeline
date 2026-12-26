@@ -1,0 +1,59 @@
+id: e007-bosingak-33
+format: short
+structure: "couple"   # 커플편 (e006 one-type-pov, e005 four-temperaments, e004 is-this-true, e003 couple; never the same structure twice in a row)
+note: >
+  Typemates EP07, auto-selected 2026-12-27. Everyday, friendly tone, no stats. Seoul's New Year's Eve bell at Bosingak rings 33 times at midnight
+  (it began as a Joseon-era dawn signal that opened the city gates). Junie (ENFP) invites Theo (INTP) to count the strikes outdoors; Theo wants
+  to know why 33; Rex (ESTP) prefers the street party; Noor (INFJ) gives the warm tip. Couple beat: Theo agrees, "but I'm counting out loud."
+  Dialogue itself shows each type's tendency. Dot rig B only. Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe (evening), a small calendar showing Dec 31 on the wall."
+cast: [junie, theo, rex, noor]
+props: [cups, phone, calendar]
+voices: {junie: af_nova, theo: am_adam, noor: bf_emma, rex: am_puck}
+captions:
+  engine: hyperframes
+  align: whisperx-large-v3
+  style: "phrase/sentence units, speaker-colored background box with NAME - TYPE pill, inside safe margins"
+stamps:
+  Q: "'?' stamp"
+  BELL: "small pixel bell pops over the phone"
+title: "Why does Seoul ring a bell exactly 33 times? 🔔"
+description: |
+  Junie wants to hear Seoul's New Year bell with Theo. Theo wants to know why it's 33. 🔔
+  At midnight on New Year's Eve, the bell at Bosingak in central Seoul rings 33 times, and a group of everyday "honorees" are invited to strike it. Long before that, in the Joseon era, the same bell sounded at dawn to open the city gates, and the dawn count was 33. Many people link it to the 33 heavens in Buddhist tradition, though explanations vary.
+  Spot the types: Junie (ENFP) turns it into a date plan, Theo (INTP) asks why before he says yes, Rex (ESTP) votes for the street party, and Noor (INFJ) brings the warm drink. Types are tendencies, not verdicts. Would you go count the bell? 👇
+
+  Sources:
+  - The Korea Times, "12 everyday heroes to ring in 2027 at Seoul's Bosingak Bell" (2026): https://koreatimes.co.kr/southkorea/others/20261224/12-everyday-heroes-to-ring-in-2027-at-seouls-bosingak-bell
+  - Hanseoul, "Why Bosingak bell rings 33 times": https://www.haniseoul.com/blogs/why-bosingak-bell-rings-33-times
+  - Wikipedia, "Bosingak": https://en.wikipedia.org/wiki/Bosingak
+scenario: Corner Cup cafe. Junie tells Theo about the 33-strike New Year bell and asks him to come count. Theo asks why 33; Junie explains it began as a dawn gate-opening signal. Rex wants the street party, Noor warns about the cold, and Theo agrees on one condition.
+core_message: Seoul's New Year bell rings 33 times, a custom with roots in a dawn gate signal, and it is more fun to count with someone.
+sources:
+  - {title: "The Korea Times: 12 everyday heroes to ring in 2027 at Seoul's Bosingak Bell (2026)", url: "https://koreatimes.co.kr/southkorea/others/20261224/12-everyday-heroes-to-ring-in-2027-at-seouls-bosingak-bell"}
+  - {title: "Hanseoul: Why Bosingak bell rings 33 times", url: "https://www.haniseoul.com/blogs/why-bosingak-bell-rings-33-times"}
+  - {title: "Wikipedia: Bosingak", url: "https://en.wikipedia.org/wiki/Bosingak"}
+facts:
+  - {claim: "Seoul's Bosingak bell is rung 33 times at midnight on New Year's Eve; for 2027 twelve invited honorees ring it", source: "The Korea Times 2026-12-24"}
+  - {claim: "In the Joseon era the bell sounded about 4 a.m. with 33 strikes to open the city gates", source: "Hanseoul; Wikipedia"}
+  - {claim: "The 33 is often linked to the 33 heavens of Buddhist tradition", source: "Hanseoul"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: junie_2, off: 0.0, sound: pop_pluck}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: theo_4, off: 0.0, sound: pop_pluck}
+hashtags: "#shorts #ENFP #INTP"
+thumbnail: {shot: "Theo and Junie, Junie holding a phone with a bell icon", text: "COUNT WITH ME?"}
+beats:
+  - {id: hook_1, voice: junie, say: "At midnight on New Year's Eve, a bell in Seoul rings exactly thirty-three times.", pad: 0.15,
+     screen: "Junie holds a phone with a bell icon toward camera, face: excited. Small calendar showing Dec 31."}
+  - {id: theo_1, voice: theo, say: "Why thirty-three? Not thirty. Not a hundred.", pad: 0.1, screen: "Theo at laptop, face: neutral, looks up. Stamp Q."}
+  - {id: junie_1, voice: junie, say: "It was a dawn signal. Thirty-three strikes opened the city gates.", pad: 0.2, screen: "Junie explaining, arms out, face: happy."}
+  - {id: theo_2, voice: theo, say: "So the first sound of the year is a gate opening.", pad: 0.15, screen: "Theo thoughtful, nods slowly."}
+  - {id: junie_2, voice: junie, say: "Come with me! We can count every strike together!", pad: 0.15, screen: "Junie leans toward Theo, face: hopeful. BELL pops over her phone."}
+  - {id: rex_1, voice: rex, say: "Count? I'm going for the street party.", pad: 0.1, screen: "Rex grin, thumbs up."}
+  - {id: noor_1, voice: noor, say: "It's freezing there. Bring a warm drink. And warm hands.", pad: 0.2, screen: "Noor behind counter, gentle smile, slides cup forward."}
+  - {id: theo_3, voice: theo, say: "Thirty-three strikes. Outdoors. In winter.", pad: 0.2, screen: "Theo deadpan, face: flat."}
+  - {id: junie_3, voice: junie, say: "Please?", pad: 0.3, screen: "Junie close-up, big eyes, face: hopeful."}
+  - {id: theo_4, voice: theo, say: "Fine. But I'm counting out loud.", pad: 0.6, screen: "Theo holds up phone, small smile. Freeze. Caption 'Would YOU go count the bell?'"}

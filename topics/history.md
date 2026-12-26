@@ -5,3 +5,4 @@
 - e004 is-this-true: Korean age abolished June 2023, age still sets speech level (script 2026-12-17; candidates rejected: year-end sober gatherings, Korean first-sunrise trips)
 - e005 four-temperaments: Korean jaksim samil (three-day resolutions), small steps (script 2026-12-23; candidates rejected: sober year-end gatherings, first-sunrise/tteokguk trip)
 - e006 one-type-pov: Kakao 2026 Emoticon Year-End Recap, Theo "indifferent" vs "touched" (script 2026-12-26; candidates rejected: Kakao self-gift purchases [number-heavy, is-this-true again], young Koreans' sober year-end gatherings [rejected 4x])
+- e007 couple: Seoul Bosingak New Year bell rings 33 times, Junie asks Theo to come count (script 2026-12-27; candidates rejected: Kakao self-gift stats, year-end K-pop music festivals [mostly idol names, hard to keep original])

@@ -1,0 +1,3 @@
+file '/tmp/tm/episodes/e007-bosingak-33/out/audio/theo_3.s0.wav'
+file '/tmp/tm/episodes/e007-bosingak-33/out/audio/theo_3.s1.wav'
+file '/tmp/tm/episodes/e007-bosingak-33/out/audio/theo_3.s2.wav'

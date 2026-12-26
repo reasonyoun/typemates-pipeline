@@ -1,0 +1,77 @@
+{
+ "total": 40.602,
+ "beats": [
+  {
+   "id": "hook_1",
+   "voice": "junie",
+   "say": "At midnight on New Year's Eve, a bell in Seoul rings exactly thirty-three times.",
+   "start": 0.0,
+   "dur": 5.233,
+   "screen": "Junie holds a phone with a bell icon toward camera, face: excited. Small calendar showing Dec 31."
+  },
+  {
+   "id": "theo_1",
+   "voice": "theo",
+   "say": "Why thirty-three? Not thirty. Not a hundred.",
+   "start": 5.233,
+   "dur": 5.173,
+   "screen": "Theo at laptop, face: neutral, looks up. Stamp Q."
+  },
+  {
+   "id": "junie_1",
+   "voice": "junie",
+   "say": "It was a dawn signal. Thirty-three strikes opened the city gates.",
+   "start": 10.406,
+   "dur": 5.045,
+   "screen": "Junie explaining, arms out, face: happy."
+  },
+  {
+   "id": "theo_2",
+   "voice": "theo",
+   "say": "So the first sound of the year is a gate opening.",
+   "start": 15.451,
+   "dur": 3.094,
+   "screen": "Theo thoughtful, nods slowly."
+  },
+  {
+   "id": "junie_2",
+   "voice": "junie",
+   "say": "Come with me! We can count every strike together!",
+   "start": 18.545,
+   "dur": 5.277,
+   "screen": "Junie leans toward Theo, face: hopeful. BELL pops over her phone."
+  },
+  {
+   "id": "rex_1",
+   "voice": "rex",
+   "say": "Count? I'm going for the street party.",
+   "start": 23.821,
+   "dur": 3.577,
+   "screen": "Rex grin, thumbs up."
+  },
+  {
+   "id": "noor_1",
+   "voice": "noor",
+   "say": "It's freezing there. Bring a warm drink. And warm hands.",
+   "start": 27.398,
+   "dur": 5.241,
+   "screen": "Noor behind counter, gentle smile, slides cup forward."
+  },
+  {
+   "id": "theo_3",
+   "voice": "theo",
+   "say": "Thirty-three strikes. Outdoors. In winter.",
+   "start": 32.639,
+   "dur": 4.655,
+   "screen": "Theo deadpan, face: flat."
+  },
+  {
+   "id": "theo_4",
+   "voice": "theo",
+   "say": "Fine. But I'm counting out loud.",
+   "start": 37.294,
+   "dur": 3.308,
+   "screen": "Theo holds up phone, small smile. Freeze. Caption 'Would YOU go count the bell?'"
+  }
+ ]
+}

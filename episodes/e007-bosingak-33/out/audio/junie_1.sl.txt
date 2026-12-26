@@ -1,0 +1,2 @@
+file '/tmp/tm/episodes/e007-bosingak-33/out/audio/junie_1.s0.wav'
+file '/tmp/tm/episodes/e007-bosingak-33/out/audio/junie_1.s1.wav'

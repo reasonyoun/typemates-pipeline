@@ -1,0 +1,65 @@
+[
+ {
+  "kind": "whoosh",
+  "start": 4.825,
+  "event": 5.233,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "pop",
+  "start": 7.467,
+  "event": 7.476,
+  "why": "number 'thirty.'",
+  "sound": "Pop, Low, A (H1).wav"
+ },
+ {
+  "kind": "whoosh",
+  "start": 10.178,
+  "event": 10.406,
+  "why": "cut",
+  "sound": "Swipe Whoosh"
+ },
+ {
+  "kind": "whoosh",
+  "start": 15.043,
+  "event": 15.451,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "whoosh",
+  "start": 18.296,
+  "event": 18.545,
+  "why": "cut",
+  "sound": "Swosh swoosh whoosh air sound, free, high quality"
+ },
+ {
+  "kind": "whoosh",
+  "start": 23.593,
+  "event": 23.821,
+  "why": "cut",
+  "sound": "Swipe Whoosh"
+ },
+ {
+  "kind": "whoosh",
+  "start": 26.99,
+  "event": 27.398,
+  "why": "cut",
+  "sound": "Deep Whoosh #1"
+ },
+ {
+  "kind": "whoosh",
+  "start": 32.39,
+  "event": 32.639,
+  "why": "cut",
+  "sound": "Swosh swoosh whoosh air sound, free, high quality"
+ },
+ {
+  "kind": "whoosh",
+  "start": 37.066,
+  "event": 37.294,
+  "why": "cut",
+  "sound": "Swipe Whoosh"
+ }
+]

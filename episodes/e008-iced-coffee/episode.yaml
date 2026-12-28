@@ -42,7 +42,7 @@ thumbnail: {shot: "Junie holding iced cup in snow", text: "ICE OR DIE?"}
 beats:
   - {id: hook_1, voice: junie, say: "It's minus ten in Seoul. And everyone is holding iced coffee.", pad: 0.15, screen: "Junie in snowy street holding iced cup, excited."}
   - {id: theo_1, voice: theo, say: "That can't be true. Hot coffee exists.", pad: 0.1, screen: "Theo deadpan at cafe."}
-  - {id: junie_1, voice: junie, say: "It's called eoljuka. Iced Americano, even if I freeze!", pad: 0.2, screen: "Junie cheers."}
+  - {id: junie_1, voice: junie, say: "It's called eoljuka. It means: iced Americano, even if I freeze!", pad: 0.2, screen: "Junie cheers."}
   - {id: rex_1, voice: rex, say: "Hot coffee takes forever to cool. I'm in a rush!", pad: 0.1, screen: "Rex laughing, chugging."}
   - {id: mara_1, voice: mara, say: "Iced is faster to finish. Efficiency wins.", pad: 0.1, screen: "Mara points, smug."}
   - {id: noor_1, voice: noor, say: "And indoors is warm and cozy. A cold drink feels nice.", pad: 0.2, screen: "Noor with cup, happy."}

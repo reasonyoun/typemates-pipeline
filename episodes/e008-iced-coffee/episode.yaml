@@ -1,0 +1,51 @@
+id: e008-iced-coffee
+format: short
+structure: "is-this-true"   # 이거 진짜야?편 (e007 couple, e006 one-type-pov, e005 four-temperaments, e004 is-this-true; never the same structure twice in a row)
+note: >
+  Typemates EP08, auto-selected 2026-12-28 with tm-ideas/tm-title/tm-retention. FIRST CLAY STOP-MOTION EPISODE (graphics test; compare same-elapsed-time views vs dot episodes).
+  Hook = strongest surprise first (stats lesson): Koreans hold ICED coffee in freezing weather. Answer within 5s ("eoljuka"). Type beats mid-video:
+  Rex (ESTP) rushes, Mara (ESTJ) efficiency, Noor (INFJ) warm indoors, Theo (INTP) hunts the variable. Types are tendencies, no villain. 'MBTI' only in description.
+location: "Corner Cup cafe, snowy street outside; clay stop-motion"
+cast: [junie, theo, rex, mara, noor]
+voices: {junie: af_nova, theo: am_adam, noor: bf_emma, rex: am_puck, mara: af_bella}
+captions:
+  engine: clay-kit
+  style: "burned into clay picture by clay_kit (no captions_hf.webm)"
+title: "Why do Koreans drink iced coffee at -10°C? 🧊"
+description: |
+  It's freezing in Seoul and everyone is holding iced coffee. Theo needs proof. 🧊
+  Koreans even have a word for it: "eoljuka", short for "even if I freeze to death, iced Americano." In one January cold snap, Starbucks Korea sold more iced Americanos than hot ones. People point to warm offices and homes, speed, and plain taste.
+  Spot the types: Junie (ENFP) brings the fun fact, Theo (INTP) hunts for the variable, Rex (ESTP) is in a rush, Mara (ESTJ) votes for efficiency, and Noor (INFJ) says it is all about cozy rooms. Types are tendencies, not verdicts. Hot or iced in winter? 👇
+
+  Sources:
+  - The Korea Times, "Coffee so cold it's hot: Korea's love of iced Americano" (2023): https://www.koreatimes.co.kr/lifestyle/trends/20230211/coffee-so-cold-its-hot-koreas-love-of-iced-americano
+  - Korea JoongAng Daily, "It's cold in Korea. Why is everyone drinking iced americanos?": https://www.koreajoongangdaily.com/kjd-special/why-its-cold-in-korea-why-is-everyone-drinking-iced-americanos/12049349
+  - Asia Economy, "Eoljuka, ice coffee solidarity amid severe cold" (2023): https://www.asiae.co.kr/en/article/2023120116052344625
+scenario: Corner Cup cafe. Junie says everyone in Seoul holds iced coffee in winter. Theo doubts. Junie names it eoljuka. Rex, Mara, Noor each give a reason in their own style; Theo finds the variable (warm rooms), then tries one.
+core_message: Koreans joke they would drink iced Americano even if they freeze, and warm indoor rooms are a big reason.
+sources:
+  - {title: "The Korea Times: Coffee so cold it's hot, Korea's love of iced Americano (2023)", url: "https://www.koreatimes.co.kr/lifestyle/trends/20230211/coffee-so-cold-its-hot-koreas-love-of-iced-americano"}
+  - {title: "Korea JoongAng Daily: Why is everyone drinking iced americanos?", url: "https://www.koreajoongangdaily.com/kjd-special/why-its-cold-in-korea-why-is-everyone-drinking-iced-americanos/12049349"}
+  - {title: "Asia Economy: Eoljuka, ice coffee solidarity amid severe cold (2023)", url: "https://www.asiae.co.kr/en/article/2023120116052344625"}
+facts:
+  - {claim: "Eoljuka is a Korean contraction of 'even if I freeze to death, iced Americano'", source: "The Korea Times 2023"}
+  - {claim: "In a January cold snap (minus 17 C) Starbucks Korea sold more iced Americanos than hot ones", source: "The Korea Times 2023"}
+  - {claim: "Reasons cited: warm indoor spaces, speed of drinking, taste", source: "The Korea Times 2023"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: junie_1, off: 0.0, sound: pop_pluck}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: noor_1, off: 0.0, sound: cup_set}
+  - {at: theo_3, off: 0.0, sound: pop_pluck}
+hashtags: "#shorts #INTP #ESTP"
+thumbnail: {shot: "Junie holding iced cup in snow", text: "ICE OR DIE?"}
+beats:
+  - {id: hook_1, voice: junie, say: "It's minus ten in Seoul. And everyone is holding iced coffee.", pad: 0.15, screen: "Junie in snowy street holding iced cup, excited."}
+  - {id: theo_1, voice: theo, say: "That can't be true. Hot coffee exists.", pad: 0.1, screen: "Theo deadpan at cafe."}
+  - {id: junie_1, voice: junie, say: "It's called eoljuka. Iced Americano, even if I freeze!", pad: 0.2, screen: "Junie cheers."}
+  - {id: rex_1, voice: rex, say: "Hot coffee takes forever to cool. I'm in a rush!", pad: 0.1, screen: "Rex laughing, chugging."}
+  - {id: mara_1, voice: mara, say: "Iced is faster to finish. Efficiency wins.", pad: 0.1, screen: "Mara points, smug."}
+  - {id: noor_1, voice: noor, say: "And indoors is warm and cozy. A cold drink feels nice.", pad: 0.2, screen: "Noor with cup, happy."}
+  - {id: theo_2, voice: theo, say: "So the variable isn't the weather. It's the heating.", pad: 0.15, screen: "Theo thinking."}
+  - {id: junie_2, voice: junie, say: "Try one! Just one sip!", pad: 0.15, screen: "Junie hands cup, excited."}
+  - {id: theo_3, voice: theo, say: "For science. Ow. My teeth.", pad: 0.6, screen: "Theo shock, shivers; end."}

@@ -1,0 +1,53 @@
+id: e010-saju-ai
+format: short
+structure: "four-temperaments"   # 4기질편 (e009 group-chat, e008 is-this-true, e007 couple, e006 one-type-pov, e005 four-temperaments; never the same structure twice in a row)
+note: >
+  Typemates EP10, auto-selected 2026-12-31 with tm-ideas/tm-title/tm-retention. Clay stop-motion, third clay episode.
+  Hook = statement with a surprising sourced fact in the first line (7 in 10 Koreans in their twenties tried fortune telling), per the stats review (first cut 1.5s, hook text 4 words or fewer, sound at 0.07s).
+  Four temperaments react to New Year saju: Mara (ESTJ, SJ) books three practical questions, Rex (ESTP, SP) asks about tonight, Noor (INFJ, NF) wants calm, Theo (INTP, NT) wants data, then tries the free AI reading "as a control group" and Mara notices he already typed his birthday.
+  Fortune telling is shown as a for-fun habit; most Koreans say it is only a reference. 'MBTI' only in description.
+location: "Corner Cup cafe, bright morning; phones; clay stop-motion"
+cast: [junie, theo, rex, mara, noor]
+voices: {junie: af_nova, theo: am_adam, noor: bf_emma, rex: am_puck, mara: af_bella}
+captions:
+  engine: clay-kit
+  style: "burned into clay picture by clay_kit (no captions_hf.webm)"
+title: "Why young Koreans ask AI for their New Year luck 🔮"
+description: |
+  In Korea, seven in ten people in their twenties have tried fortune telling. Now there's a free AI version. 🔮
+  Reading your fortune at the start of the year (saju, tarot) is a huge habit in Korea, and many people say they do it to ease anxiety about jobs, money and love. Most treat it as a little guidance, just for reference. This is for fun, not science!
+  Spot the types: Mara (ESTJ) books three practical questions, Rex (ESTP) only cares about tonight, Noor (INFJ) wants to feel calm, and Theo (INTP) asks for data, then tries the AI "as a control group". Junie (ENFP) is just curious. Types are tendencies, not verdicts. What would you ask? 👇
+
+  Sources:
+  - The Seoul Economic Daily, "Booked Until 2029: Why Young Koreans Are Flocking to Fortune Tellers" (2026): https://en.sedaily.com/society/2026/04/09/booked-until-2029-why-young-koreans-are-flocking-to-fortune
+  - Asia Economy, "Will 2026 Be a Good Year? Millennials and Gen Z Turn to AI for New Year's Fortunes" (2026): https://view.asiae.co.kr/en/article/2026010711243850054
+  - Asia Economy, "New Year's Fortune-Telling Shops Crowded" (2024): https://view.asiae.co.kr/en/article/2024020808181321755
+scenario: Corner Cup cafe on a bright morning, everyone's phones out. Junie says seven in ten Koreans in their twenties have tried fortune telling; Mara, Rex, Noor and Theo react by temperament; Theo tries the free AI reading as a control group and Mara catches that he already typed his birthday.
+core_message: Fortune telling is a popular New Year habit in Korea, now with free AI versions, and most people use it just as a little guidance.
+sources:
+  - {title: "The Seoul Economic Daily: Booked Until 2029 (2026)", url: "https://en.sedaily.com/society/2026/04/09/booked-until-2029-why-young-koreans-are-flocking-to-fortune"}
+  - {title: "Asia Economy: Millennials and Gen Z Turn to AI for New Year's Fortunes (2026)", url: "https://view.asiae.co.kr/en/article/2026010711243850054"}
+  - {title: "Asia Economy: New Year's Fortune-Telling Shops Crowded (2024)", url: "https://view.asiae.co.kr/en/article/2024020808181321755"}
+facts:
+  - {claim: "In a 2026 Embrain survey, 70.0% of people in their 20s and 72.0% in their 30s had used fortune-telling services", source: "Seoul Economic Daily"}
+  - {claim: "54.2% of users say easing anxiety is their main reason; 73.3% say they use the advice only as a reference", source: "Seoul Economic Daily"}
+  - {claim: "Free AI saju readings (enter birth date, ask about job, money, romance) are popular with millennials and Gen Z at New Year", source: "Asia Economy 2026"}
+  - {claim: "Fortune shops see about 30% more customers at the start of the year; young people ask about jobs and love", source: "Asia Economy 2024"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: junie_1, off: 0.0, sound: pop_pluck}
+  - {at: rex_1, off: 0.0, sound: laugh_crowd, gain: 0.4}
+  - {at: theo_2, off: 0.0, sound: pop_pluck}
+  - {at: mara_2, off: 0.0, sound: cup_set}
+hashtags: "#shorts #INTP #ENFP"
+thumbnail: {shot: "Theo with phone, suspicious", text: "FREE FORTUNE?!"}
+beats:
+  - {id: hook_1, voice: junie, say: "Seven in ten Koreans in their twenties have tried fortune telling.", pad: 0.15, screen: "Junie, wow face."}
+  - {id: mara_1, voice: mara, say: "Saju? I book mine every January. Job, money, love.", pad: 0.1, screen: "Mara with planner."}
+  - {id: rex_1, voice: rex, say: "I'd ask about tonight. Next year is too far!", pad: 0.1, screen: "Rex laughing."}
+  - {id: junie_1, voice: junie, say: "Now there's a free AI one too. Everyone's trying it!", pad: 0.2, screen: "Junie shows phone."}
+  - {id: noor_1, voice: noor, say: "I just want to feel calm about the year ahead.", pad: 0.2, screen: "Noor soft smile."}
+  - {id: theo_1, voice: theo, say: "A birthday and a guess? That's not data.", pad: 0.15, screen: "Theo deadpan."}
+  - {id: junie_2, voice: junie, say: "Theo, it's free. Just try one question.", pad: 0.15, screen: "Junie smug."}
+  - {id: theo_2, voice: theo, say: "Fine. But only as a control group.", pad: 0.15, screen: "Theo typing on phone."}
+  - {id: mara_2, voice: mara, say: "Theo. You already typed your birthday.", pad: 0.6, screen: "Mara looking at Theo's phone."}

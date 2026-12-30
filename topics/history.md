@@ -8,3 +8,4 @@
 - e007 couple: Seoul Bosingak New Year bell rings 33 times, Junie asks Theo to come count (script 2026-12-27; candidates rejected: Kakao self-gift stats, year-end K-pop music festivals [mostly idol names, hard to keep original])
 - e008 is-this-true: Korean 'eoljuka' iced Americano in freezing weather; FIRST CLAY STOP-MOTION episode (script 2026-12-28; Rex/Mara/Noor type reasons, Theo finds variable=warm indoors; candidates considered: Seollal two New Years, tteokguk)
 - e009 group-chat: Korean New Year greetings run from Jan 1 to Lunar New Year (Seollal 2027 Feb 6); copy-paste mass texts vs personal; Theo on draft twelve (script 2026-12-29, clay #2; candidates considered: first-sunrise/tteokguk, Seollal bowing money)
+- e010 four-temperaments: Korean New Year saju/tarot habit + free AI readings; Theo tries AI "as a control group" (script 2026-12-31, clay #3; candidates considered: Seollal bowing money, MBTI fortune ranking 2027 [HK01, weak sourcing], tteokguk/age)

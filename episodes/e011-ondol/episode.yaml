@@ -1,0 +1,53 @@
+id: e011-ondol
+format: short
+structure: "couple"   # 커플편 (e010 four-temperaments, e009 group-chat, e008 is-this-true, e007 couple; never the same structure twice in a row)
+note: >
+  Typemates EP11, auto-selected 2027-01-01 with tm-ideas/tm-title/tm-retention. Clay stop-motion, fourth clay episode.
+  Hook = statement with a surprising Korea fact first (winter warmth comes from the floor, not the air). Answer by second beat: ondol.
+  Couple frame = roommates Mara (ESTJ) x Kai (ISFP): Mara sets the heating schedule, Kai melts into the warm floor; the floor is also the dinner table spot and the bed.
+  Experiment this episode: cozy blanket-colored winter palette + first scene where a character lies low (low camera), keep hook text 3 words, first cut 1.5s, sound at 0.07s.
+  Types are tendencies, no villain. 'MBTI' only in description.
+location: "Mara and Kai's apartment on a snowy night; heated floor; clay stop-motion"
+cast: [junie, theo, mara, kai]
+voices: {junie: af_nova, theo: am_adam, mara: af_bella, kai: am_liam}
+captions:
+  engine: clay-kit
+  style: "burned into clay picture by clay_kit (no captions_hf.webm)"
+title: "Why Koreans heat the floor, not the room 🛋️"
+description: |
+  In Korea, winter warmth comes from the floor, not the air. And once you sit on it, you never get up. 🛋️
+  The system is called ondol, underfloor heating that goes back more than 2,000 years. Today's Korean apartments still use heated floors, so people take their shoes off and the same floor becomes a living room, a dining room, a study and a bedroom. It warms your feet first, which is why it feels so cozy.
+  Spot the types: Mara (ESTJ) sets the schedule and the temperature, Kai (ISFP) melts into the floor, Theo (INTP) respects the physics, and Junie (ENFP) explains it all. Types are tendencies, not verdicts. Where do you sit when it's cold? 👇
+
+  Sources:
+  - The Korea Times, "Ondol: the traditional Korean underfloor heating system" (2026): https://www.koreatimes.co.kr/opinion/20261209/ondol-the-traditional-korean-underfloor-heating-system
+  - Asia News Network, "How Koreans survived winter the old-fashioned way" (2022): https://asianews.network/how-koreans-survived-winter-the-old-fashioned-way/
+  - The Korea Herald, on ondol and living on the floor: https://www.koreaherald.com/article/2734647
+scenario: Snowy night in Mara and Kai's apartment. Junie says Korean winter warmth comes from the floor; Mara sets the heating, Kai lies on the warm floor, Theo respects the physics, and the same floor turns out to be the dining spot and the bed.
+core_message: Korean homes warm the floor (ondol), so the floor becomes the living room, dining room and bed.
+sources:
+  - {title: "The Korea Times: Ondol, the traditional Korean underfloor heating system (2026)", url: "https://www.koreatimes.co.kr/opinion/20261209/ondol-the-traditional-korean-underfloor-heating-system"}
+  - {title: "Asia News Network: How Koreans survived winter the old-fashioned way (2022)", url: "https://asianews.network/how-koreans-survived-winter-the-old-fashioned-way/"}
+  - {title: "The Korea Herald: Ondol and floor living", url: "https://www.koreaherald.com/article/2734647"}
+facts:
+  - {claim: "Ondol, Korea's underfloor heating, dates back more than 2,000 years", source: "The Korea Times 2026"}
+  - {claim: "Ondol warms the floor rather than the air; modern apartment heating with pipes under the floor descends from it", source: "Asia News Network"}
+  - {claim: "People take off shoes and sit on the warm floor; it serves as living room, dining room (with a low table), study and bedroom", source: "The Korea Herald"}
+sfx:
+  - {at: hook_1, off: 0.0, sound: pop_soft}
+  - {at: junie_1, off: 0.0, sound: pop_pluck}
+  - {at: kai_1, off: 0.0, sound: cup_set}
+  - {at: mara_2, off: 0.0, sound: pop_pluck}
+  - {at: kai_3, off: 0.0, sound: laugh_crowd, gain: 0.4}
+hashtags: "#shorts #ISFP #ESTJ"
+thumbnail: {shot: "Kai lying low, Mara standing", text: "FLOOR LIFE!"}
+beats:
+  - {id: hook_1, voice: junie, say: "In Korea, winter warmth comes from the floor, not the air.", pad: 0.15, screen: "Junie in snowy window, wow face."}
+  - {id: mara_1, voice: mara, say: "Floor heating on. Twenty-four degrees. Everyone behave.", pad: 0.1, screen: "Mara with thermostat/phone."}
+  - {id: kai_1, voice: kai, say: "Mmm. I'm never leaving this spot.", pad: 0.2, screen: "Kai lying low, blissful."}
+  - {id: junie_1, voice: junie, say: "It's called ondol, and it's over two thousand years old!", pad: 0.2, screen: "Junie explains, big 2000."}
+  - {id: theo_1, voice: theo, say: "A warm floor keeps your feet warm. I respect it.", pad: 0.15, screen: "Theo deadpan, approving."}
+  - {id: mara_2, voice: mara, say: "Fine. Dinner goes on this floor too. Table in, sit.", pad: 0.1, screen: "Mara points, table."}
+  - {id: kai_2, voice: kai, say: "And at night it's my bed. Goodnight.", pad: 0.2, screen: "Kai sleepy."}
+  - {id: mara_3, voice: mara, say: "Kai. It's four p.m.", pad: 0.15, screen: "Mara unimpressed."}
+  - {id: kai_3, voice: kai, say: "Then I'm already home.", pad: 0.6, screen: "Kai smug on the floor."}
